@@ -1,14 +1,23 @@
-# 👹🎄 Monster Christmas 3D Studio & Game
+# 👹🎄 Monster Christmas Run - 3D Arcade Game
 
-Bienvenue sur **Monster Christmas 3D Studio & Game**, une application web interactive en 3D propulsée par **Three.js**, **Tailwind CSS** et hébergée sur **GitHub Pages**.
+Bienvenue sur **Monster Christmas Run**, un jeu de course sans fin (endless runner) festif et hivernal propulsé par **Three.js** et **Tailwind CSS**, déployé sur **GitHub Pages**.
 
-## 🌟 Fonctionnalités
-- **Atelier 3D Modulaire** : Crée et personnalise ton monstre de Noël (Yéti, Krampus ou Mutant), choisis ses couleurs, son bonnet de Père Noël, ses cornes de Krampus et sa guirlande lumineuse clignotante.
-- **Tempête de Neige 3D** : Système de particules animées en temps réel.
-- **Mode Mini-Jeu "Attrape-Cadeaux"** : Pilote ton monstre pour attraper le maximum de boîtes cadeaux avant la fin du temps imparti !
-- **Export Carte de Vœux** : Télécharge une image PNG instantanée de ton monstre pour souhaiter de Joyeuses Fêtes.
+## 🕹️ Règles & Fonctionnalités Complètes
+1. **Endless Runner 3D Fluide & Immersif** :
+   - Incarne un personnage ou véhicule personnalisable (*Yéti*, *Krampus*, *Père Noël*, *Voiture*, *Vélo de Neige*, *Traîneau Volant*).
+   - Commandes tactiles par **Swipe** (`←` `→` pour changer de voie, `↑` pour sauter, `↓` pour glisser/se baisser) et commandes clavier (`←` `→` `↑` `↓` / `Z` `Q` `S` `D`).
+2. **Obstacles & Piste Équitable** :
+   - Formes géométriques variées, amas de rochers et arbres de Noël.
+   - Logique de génération garantissant toujours des voies libres pour slalomer avec agilité.
+3. **Système de Score & Économie de Pièces** :
+   - Collecte des cadeaux et des pièces d'or sur la piste.
+   - **Boîte Mystère** : Tous les 50 points, choisis parmi 3 cadeaux magiques pour découvrir des bonus surprises !
+4. **Boutique & Garage** :
+   - Utilise tes pièces pour débloquer de nouveaux coureurs et véhicules d'exception.
+5. **Système de Revive (Continuer)** :
+   - En cas de crash, paie 50 pièces (le coût double à chaque fois) pour continuer ta course et sauver ton score.
 
 Découvrez la démo en ligne sur GitHub Pages : [https://nps-nelson.github.io/monster/](https://nps-nelson.github.io/monster/)
 
 ---
-*Créé avec ❤️ pour Noël 2026 !*
+*Joyeuses Fêtes 2026 ! 🎅🎁✨*
