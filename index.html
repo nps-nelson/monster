@@ -3,245 +3,273 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monster Christmas 3D - Le Jeu Arcade</title>
+    <title>Cozy Christmas Monster - Le Village Magique</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Three.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;500;600;700&display=swap');
         .christmas-font { font-family: 'Mountains of Christmas', cursive; }
-        body { font-family: 'Poppins', sans-serif; overflow: hidden; background: #0a1128; color: #fff; user-select: none; }
-        .glass-panel { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
-        .glow-red { text-shadow: 0 0 20px rgba(239, 68, 68, 0.9); }
-        .glow-gold { text-shadow: 0 0 20px rgba(251, 191, 36, 0.9); }
-        .glow-cyan { text-shadow: 0 0 20px rgba(6, 182, 212, 0.9); }
-        @keyframes pulse-slow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-        .animate-pulse-slow { animation: pulse-slow 3s infinite ease-in-out; }
+        body { font-family: 'Poppins', sans-serif; overflow: hidden; background: #070b19; color: #fff; user-select: none; }
+        .glass-panel { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .glow-gold { text-shadow: 0 0 25px rgba(251, 191, 36, 0.8); }
+        .glow-red { text-shadow: 0 0 25px rgba(239, 68, 68, 0.8); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .animate-float { animation: float 3s infinite ease-in-out; }
     </style>
 </head>
 <body class="h-screen w-screen flex flex-col relative">
 
-    <!-- Canvas 3D (Fond du jeu) -->
+    <!-- Canvas 3D (Jeu Cozy) -->
     <div id="canvas-container" class="absolute inset-0 z-0"></div>
 
-    <!-- ÉCRAN TITRE / MENU PRINCIPAL -->
-    <div id="menu-screen" class="absolute inset-0 z-30 flex flex-col items-center justify-center p-4 bg-gradient-to-b from-[#0a1128]/90 via-[#0a1128]/70 to-[#0a1128]/90 backdrop-blur-md">
-        <div class="glass-panel p-8 md:p-12 rounded-3xl max-w-xl w-full text-center space-y-6 border border-red-500/30 animate-pulse-slow">
-            <div class="text-6xl md:text-7xl">👹🎄🎁</div>
-            <h1 class="christmas-font text-4xl md:text-6xl text-red-400 glow-red tracking-wide">Monster Christmas</h1>
-            <p class="text-sm md:text-base text-gray-300">Aide ton monstre festif à attraper le maximum de cadeaux de Noël tout en esquivant le charbon maudit !</p>
+    <!-- ÉCRAN ACCUEIL / COZY LOUNGE -->
+    <div id="menu-screen" class="absolute inset-0 z-30 flex flex-col items-center justify-center p-4 bg-gradient-to-b from-[#070b19]/80 via-[#070b19]/50 to-[#070b19]/90 backdrop-blur-sm">
+        <div class="glass-panel p-8 md:p-10 rounded-3xl max-w-lg w-full text-center space-y-6 border border-emerald-500/30 animate-float">
+            <div class="inline-block p-4 rounded-2xl bg-emerald-900/40 border border-emerald-500/30 text-5xl">🎄✨</div>
+            <h1 class="christmas-font text-4xl md:text-5xl text-emerald-400 glow-gold">Le Village de Noël des Monstres</h1>
+            <p class="text-sm md:text-base text-gray-300 leading-relaxed">
+                Bienvenue dans ton refuge de Noël douillet ! Guide ton adorable monstre à travers le village enneigé, ramasse les cadeaux scintillants et décore le Grand Sapin magique.
+            </p>
 
-            <!-- Choix du Monstre -->
+            <!-- Choix du Monstre Douillet -->
             <div class="space-y-2 text-left">
-                <label class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Choisis ton Monstre :</label>
+                <label class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Choisis ton compagnon :</label>
                 <div class="grid grid-cols-3 gap-3">
-                    <button onclick="selectMonster('yeti')" id="card-yeti" class="monster-card p-3 rounded-xl border-2 border-emerald-500 bg-emerald-950/60 text-center transition cursor-pointer hover:scale-105">
+                    <button onclick="selectMonster('yeti')" id="card-yeti" class="monster-card p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-950/60 text-center transition cursor-pointer hover:scale-105 shadow-lg">
                         <div class="text-2xl">❄️</div>
-                        <div class="font-bold text-sm text-white mt-1">Yéti</div>
+                        <div class="font-bold text-xs text-white mt-1">Yéti Câlin</div>
                     </button>
-                    <button onclick="selectMonster('krampus')" id="card-krampus" class="monster-card p-3 rounded-xl border-2 border-transparent bg-slate-900/60 text-center transition cursor-pointer hover:scale-105">
+                    <button onclick="selectMonster('krampus')" id="card-krampus" class="monster-card p-3 rounded-2xl border-2 border-transparent bg-slate-900/60 text-center transition cursor-pointer hover:scale-105 shadow-lg">
                         <div class="text-2xl">🦌</div>
-                        <div class="font-bold text-sm text-white mt-1">Krampus</div>
+                        <div class="font-bold text-xs text-white mt-1">Krampus Joyeux</div>
                     </button>
-                    <button onclick="selectMonster('mutant')" id="card-mutant" class="monster-card p-3 rounded-xl border-2 border-transparent bg-slate-900/60 text-center transition cursor-pointer hover:scale-105">
-                        <div class="text-2xl">🎄</div>
-                        <div class="font-bold text-sm text-white mt-1">Mutant</div>
+                    <button onclick="selectMonster('mutant')" id="card-mutant" class="monster-card p-3 rounded-2xl border-2 border-transparent bg-slate-900/60 text-center transition cursor-pointer hover:scale-105 shadow-lg">
+                        <div class="text-2xl">🌟</div>
+                        <div class="font-bold text-xs text-white mt-1">Lutin Étoilé</div>
                     </button>
                 </div>
             </div>
 
-            <!-- Bouton Jouer -->
-            <button onclick="startGame()" class="w-full py-4 bg-gradient-to-r from-red-600 via-rose-600 to-emerald-600 hover:from-red-500 hover:to-emerald-500 text-white font-extrabold text-xl rounded-2xl shadow-2xl transition transform hover:scale-105 border border-white/30 flex items-center justify-center space-x-3">
-                <span>🎮 LANCER LA PARTIE</span>
+            <!-- Bouton Commencer l'Aventure -->
+            <button onclick="startCozyGame()" class="w-full py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-bold text-lg rounded-2xl shadow-xl transition transform hover:scale-105 border border-white/20 flex items-center justify-center space-x-3">
+                <span>✨ ENTRER DANS LE VILLAGE MAGIQUE</span>
             </button>
         </div>
-        <div class="mt-4 text-xs text-gray-400">Commandes : Touches **Flèches ← / →** ou glisse ta souris sur l'écran.</div>
+        <div class="mt-4 text-xs text-gray-400">Commandes : Utilise les **Flèches (← → ↑ ↓)** ou **Z Q S D** pour te promener dans la neige.</div>
     </div>
 
-    <!-- HUD DE JEU (Pendant la partie) -->
+    <!-- HUD DE JEU COZY -->
     <div id="game-hud" class="absolute inset-0 z-20 pointer-events-none p-6 flex flex-col justify-between hidden">
-        <div class="flex justify-between items-center max-w-5xl mx-auto w-full">
-            <!-- Score -->
-            <div class="glass-panel px-6 py-3 rounded-2xl border border-yellow-500/40 flex items-center space-x-3 shadow-xl">
+        <div class="flex justify-between items-center max-w-4xl mx-auto w-full">
+            <!-- Cadeaux collectés pour le sapin -->
+            <div class="glass-panel px-6 py-3 rounded-2xl border border-emerald-500/40 flex items-center space-x-3 shadow-xl">
                 <span class="text-2xl animate-bounce">🎁</span>
                 <div>
-                    <div class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Cadeaux</div>
-                    <div id="score-display" class="christmas-font text-3xl text-yellow-300 glow-gold">0</div>
+                    <div class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Cadeaux Ramassés</div>
+                    <div id="gifts-collected" class="christmas-font text-3xl text-emerald-300 glow-gold">0 / 15</div>
                 </div>
             </div>
 
-            <!-- Timer -->
-            <div class="glass-panel px-6 py-3 rounded-2xl border border-red-500/40 flex items-center space-x-3 shadow-xl">
-                <span class="text-2xl animate-pulse">⏰</span>
+            <!-- Statut du Grand Sapin -->
+            <div class="glass-panel px-6 py-3 rounded-2xl border border-yellow-500/40 flex items-center space-x-3 shadow-xl">
+                <span class="text-2xl animate-pulse">🌟</span>
                 <div>
-                    <div class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Temps Restant</div>
-                    <div id="timer-display" class="christmas-font text-3xl text-red-400 glow-red">45s</div>
+                    <div class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Magie du Sapin</div>
+                    <div id="tree-status" class="christmas-font text-xl text-yellow-300 glow-gold">Sommeil...</div>
                 </div>
             </div>
 
-            <!-- Vies -->
-            <div class="glass-panel px-6 py-3 rounded-2xl border border-cyan-500/40 flex items-center space-x-3 shadow-xl">
-                <span class="text-2xl">❤️</span>
-                <div>
-                    <div class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Vies</div>
-                    <div id="lives-display" class="christmas-font text-3xl text-cyan-300 glow-cyan">3</div>
-                </div>
+            <!-- Bouton Retour Menu -->
+            <button onclick="returnToLounge()" class="pointer-events-auto px-4 py-2 bg-slate-800/80 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl border border-white/10 transition">
+                🏠 Accueil
+            </button>
+        </div>
+
+        <div class="text-center pb-4">
+            <div class="glass-panel inline-block px-6 py-2 rounded-full text-xs text-gray-300 border border-white/10">
+                🎄 Promène-toi dans le village et rapporte tous les cadeaux au pied du Grand Sapin étincelant au centre !
             </div>
         </div>
     </div>
 
-    <!-- ÉCRAN DE FIN DE PARTIE (Game Over / Victoire) -->
-    <div id="gameover-screen" class="absolute inset-0 z-40 flex flex-col items-center justify-center p-4 bg-black/80 backdrop-blur-lg hidden">
-        <div class="glass-panel p-8 md:p-12 rounded-3xl max-w-md w-full text-center space-y-6 border border-yellow-500/40">
-            <div class="text-6xl" id="end-icon">🏆</div>
-            <h2 id="end-title" class="christmas-font text-4xl text-yellow-300 glow-gold">Partie Terminée !</h2>
-            <p class="text-gray-300 text-sm">Bravo pour cette session de Noël ! Voici ton score final :</p>
-            <div class="py-4 bg-slate-900/80 rounded-2xl border border-white/10">
-                <div class="text-xs text-gray-400 uppercase font-bold tracking-widest">Cadeaux Récoltés</div>
-                <div id="final-score" class="christmas-font text-5xl text-emerald-400 mt-1">120</div>
-            </div>
-            <button onclick="returnToMenu()" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl shadow-xl transition transform hover:scale-105">
-                🏠 Retour au Menu
+    <!-- ÉCRAN DE VICTOIRE COZY -->
+    <div id="victory-screen" class="absolute inset-0 z-40 flex flex-col items-center justify-center p-4 bg-black/80 backdrop-blur-lg hidden">
+        <div class="glass-panel p-8 md:p-10 rounded-3xl max-w-md w-full text-center space-y-6 border border-yellow-500/50">
+            <div class="text-6xl animate-bounce">🎄🌟🎁</div>
+            <h2 class="christmas-font text-4xl text-yellow-300 glow-gold">Joyeux Noël Magique !</h2>
+            <p class="text-gray-300 text-sm leading-relaxed">
+                Tu as brillamment décoré le Grand Sapin du village ! Toutes les lumières scintillent et la magie de Noël enveloppe tes monstres de bonheur.
+            </p>
+            <button onclick="startCozyGame()" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl shadow-xl transition transform hover:scale-105">
+                ✨ Rejouer une Balade
             </button>
         </div>
     </div>
 
-    <!-- Script principal du Jeu Arcade 3D -->
+    <!-- Script du Jeu Cozy 3D -->
     <script>
-        let scene, camera, renderer, monsterGroup;
-        let snowParticles, collectibles = [];
+        let scene, camera, renderer, monsterGroup, treeGroup;
+        let snowParticles, gifts = [];
         let selectedMonsterType = 'yeti';
         let clock = new THREE.Clock();
 
-        let gameState = 'MENU'; // 'MENU', 'PLAYING', 'GAMEOVER'
-        let score = 0;
-        let lives = 3;
-        let timeLeft = 45;
-        let gameTimerInterval = null;
-        let spawnIntervalTimer = 0;
+        let gameState = 'MENU'; // 'MENU', 'PLAYING', 'VICTORY'
+        let giftsCollected = 0;
+        const totalGiftsNeeded = 12;
 
-        let keys = { left: false, right: false };
-        let mouseX = 0;
-        let targetMonsterX = 0;
+        let keys = { forward: false, backward: false, left: false, right: false };
+        let monsterPos = { x: 0, z: 0 };
+        let monsterAngle = 0;
 
-        // Configuration des monstres
+        // Configurations des monstres douillets
         const monsterConfigs = {
             yeti: { color: 0x10b981, bodyType: 'sphere', hasHorns: false, hasHat: true },
-            krampus: { color: 0xdc2626, bodyType: 'cylinder', hasHorns: true, hasHat: false },
-            mutant: { color: 0x7c3aed, bodyType: 'dodecahedron', hasHorns: true, hasHat: true }
+            krampus: { color: 0xef4444, bodyType: 'cylinder', hasHorns: true, hasHat: false },
+            mutant: { color: 0x8b5cf6, bodyType: 'dodecahedron', hasHorns: true, hasHat: true }
         };
 
         function init() {
             const container = document.getElementById('canvas-container');
 
-            // Scène & Caméra
             scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0x0a1128, 0.02);
+            scene.fog = new THREE.FogExp2(0x070b19, 0.015);
 
-            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.set(0, 4, 12);
-            camera.lookAt(0, 1.5, 0);
+            camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 10, 16);
+            camera.lookAt(0, 2, 0);
 
-            renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+            renderer = new THREE.WebGLRenderer({ antialias: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.shadowMap.enabled = true;
             container.appendChild(renderer.domElement);
 
-            // Éclairage magique de Noël
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+            // Lumières douces et chaleureuses (Ambiance Cozy)
+            const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.6);
             scene.add(ambientLight);
 
-            const dirLight = new THREE.DirectionalLight(0xfff5e6, 1.5);
-            dirLight.position.set(10, 25, 15);
-            dirLight.castShadow = true;
-            scene.add(dirLight);
+            const moonLight = new THREE.DirectionalLight(0x93c5fd, 0.8);
+            moonLight.position.set(15, 30, 15);
+            scene.add(moonLight);
 
-            const redLight = new THREE.PointLight(0xff0044, 3, 15);
-            redLight.position.set(-6, 6, 3);
-            scene.add(redLight);
+            // Guirlande / Lumière centrale du Grand Sapin
+            const treeLight = new THREE.PointLight(0xfbbf24, 2, 20);
+            treeLight.position.set(0, 5, 0);
+            scene.add(treeLight);
 
-            const greenLight = new THREE.PointLight(0x00ff88, 3, 15);
-            greenLight.position.set(6, 6, 3);
-            scene.add(greenLight);
-
-            // Sol enneigé décoratif
-            const floorGeo = new THREE.PlaneGeometry(60, 60);
-            const floorMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
+            // Sol enneigé immense
+            const floorGeo = new THREE.PlaneGeometry(100, 100);
+            const floorMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 });
             const floor = new THREE.Mesh(floorGeo, floorMat);
             floor.rotation.x = -Math.PI / 2;
             floor.receiveShadow = true;
             scene.add(floor);
 
-            // Sapins de fond
-            createTrees();
+            // Créer le Grand Sapin Central
+            createGrandChristmasTree();
 
-            // Neige scintillante
+            // Créer le Village (Petites maisons chaleureuses)
+            createVillageHouses();
+
+            // Neige magique
             createSnow();
 
-            // Créer le monstre aperçu dans le menu
+            // Construire le monstre pour l'accueil
             buildMonster(selectedMonsterType);
 
             // Événements
             window.addEventListener('resize', onWindowResize);
-            window.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowLeft' || e.key === 'q') keys.left = true;
-                if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
-            });
-            window.addEventListener('keyup', (e) => {
-                if (e.key === 'ArrowLeft' || e.key === 'q') keys.left = false;
-                if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
-            });
-            window.addEventListener('mousemove', (e) => {
-                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-            });
-            window.addEventListener('touchmove', (e) => {
-                if (e.touches.length > 0) {
-                    mouseX = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
-                }
-            }, { passive: true });
+            window.addEventListener('keydown', (e) => handleKey(e, true));
+            window.addEventListener('keyup', (e) => handleKey(e, false));
 
             animate();
         }
 
-        // Créer une forêt de sapins en arrière-plan
-        function createTrees() {
-            const treeGeo = new THREE.ConeGeometry(1, 3, 8);
-            const treeMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.9 });
-            const snowTopMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
+        // Le Grand Sapin Central
+        function createGrandChristmasTree() {
+            treeGroup = new THREE.Group();
+            
+            const leavesMat = new THREE.MeshStandardMaterial({ color: 0x065f46, roughness: 0.8 });
+            const snowMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
 
-            for (let i = 0; i < 30; i++) {
-                const tree = new THREE.Group();
-                const cone = new THREE.Mesh(treeGeo, treeMat);
-                cone.position.y = 1.5;
-                const snowTop = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1, 8), snowTopMat);
-                snowTop.position.y = 2.5;
-                tree.add(cone, snowTop);
+            // Niveaux du sapin
+            for (let i = 0; i < 4; i++) {
+                const radius = 3.5 - i * 0.8;
+                const height = 2.2;
+                const cone = new THREE.Mesh(new THREE.ConeGeometry(radius, height, 16), leavesMat);
+                cone.position.y = 2 + i * 1.5;
+                cone.castShadow = true;
 
-                const angle = Math.random() * Math.PI * 2;
-                const radius = 12 + Math.random() * 15;
-                tree.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius - 5);
-                scene.add(tree);
+                // Neige sur les branches
+                const snowTop = new THREE.Mesh(new THREE.ConeGeometry(radius * 0.8, height * 0.4, 16), snowMat);
+                snowTop.position.y = 2.8 + i * 1.5;
+
+                treeGroup.add(cone, snowTop);
             }
+
+            // Tronc
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.8, 2, 16), new THREE.MeshStandardMaterial({ color: 0x3d2817 }));
+            trunk.position.y = 1;
+            treeGroup.add(trunk);
+
+            // Étoile brillante au sommet
+            const starGeo = new THREE.OctahedronGeometry(0.6);
+            const starMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+            const star = new THREE.Mesh(starGeo, starMat);
+            star.position.y = 8.2;
+            treeGroup.add(star);
+
+            scene.add(treeGroup);
+        }
+
+        // Maisons du Village
+        function createVillageHouses() {
+            const housePositions = [
+                { x: -12, z: -10, rot: 0.5 },
+                { x: 14, z: -12, rot: -0.6 },
+                { x: -15, z: 8, rot: -0.3 },
+                { x: 16, z: 10, rot: 0.8 }
+            ];
+
+            housePositions.forEach(p => {
+                const house = new THREE.Group();
+                const walls = new THREE.Mesh(new THREE.BoxGeometry(3.5, 3, 3.5), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 }));
+                walls.position.y = 1.5;
+                walls.castShadow = true;
+
+                const roof = new THREE.Mesh(new THREE.ConeGeometry(3, 2, 4), new THREE.MeshStandardMaterial({ color: 0x991b1b }));
+                roof.position.y = 4;
+                roof.rotation.y = Math.PI / 4;
+
+                // Fenêtre chaleureuse (lumière jaune)
+                const windowMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+                const win = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.8, 0.1), windowMat);
+                win.position.set(0, 1.5, 1.8);
+
+                house.add(walls, roof, win);
+                house.position.set(p.x, 0, p.z);
+                house.rotation.y = p.rot;
+                scene.add(house);
+            });
         }
 
         // Système de neige
         function createSnow() {
-            const count = 1200;
+            const count = 1500;
             const geo = new THREE.BufferGeometry();
             const pos = new Float32Array(count * 3);
             for (let i = 0; i < count * 3; i += 3) {
-                pos[i] = (Math.random() - 0.5) * 50;
-                pos[i+1] = Math.random() * 35;
-                pos[i+2] = (Math.random() - 0.5) * 50;
+                pos[i] = (Math.random() - 0.5) * 60;
+                pos[i+1] = Math.random() * 30;
+                pos[i+2] = (Math.random() - 0.5) * 60;
             }
             geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-            const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.18, transparent: true, opacity: 0.9 });
+            const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.16, transparent: true, opacity: 0.85 });
             snowParticles = new THREE.Points(geo, mat);
             scene.add(snowParticles);
         }
 
-        // Sélection du monstre dans le menu
         function selectMonster(type) {
             selectedMonsterType = type;
             document.querySelectorAll('.monster-card').forEach(card => {
@@ -253,7 +281,6 @@
             buildMonster(type);
         }
 
-        // Construction du Monstre 3D Modulaire
         function buildMonster(type) {
             if (monsterGroup) scene.remove(monsterGroup);
             monsterGroup = new THREE.Group();
@@ -263,38 +290,37 @@
 
             // Corps
             let bodyGeo;
-            if (config.bodyType === 'sphere') bodyGeo = new THREE.SphereGeometry(1.4, 32, 32);
-            else if (config.bodyType === 'cylinder') bodyGeo = new THREE.CylinderGeometry(0.8, 1.3, 2.4, 32);
-            else bodyGeo = new THREE.DodecahedronGeometry(1.3, 1);
+            if (config.bodyType === 'sphere') bodyGeo = new THREE.SphereGeometry(1.2, 32, 32);
+            else if (config.bodyType === 'cylinder') bodyGeo = new THREE.CylinderGeometry(0.7, 1.1, 2.2, 32);
+            else bodyGeo = new THREE.DodecahedronGeometry(1.1, 1);
 
             const body = new THREE.Mesh(bodyGeo, mainMat);
-            body.position.y = 1.4;
+            body.position.y = 1.2;
             body.castShadow = true;
             monsterGroup.add(body);
 
-            // Yeux
+            // Yeux expressifs
             const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffff00 });
             const pupilMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
-            const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), eyeMat);
-            leftEye.position.set(-0.35, 2.1, 1.15);
-            const leftPupil = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 16), pupilMat);
-            leftPupil.position.set(-0.35, 2.1, 1.3);
+            const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), eyeMat);
+            leftEye.position.set(-0.3, 1.8, 1.0);
+            const leftPupil = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), pupilMat);
+            leftPupil.position.set(-0.3, 1.8, 1.12);
 
-            const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), eyeMat);
-            rightEye.position.set(0.35, 2.1, 1.15);
-            const rightPupil = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 16), pupilMat);
-            rightPupil.position.set(0.35, 2.1, 1.3);
+            const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), eyeMat);
+            rightEye.position.set(0.3, 1.8, 1.0);
+            const rightPupil = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), pupilMat);
+            rightPupil.position.set(0.3, 1.8, 1.12);
             monsterGroup.add(leftEye, leftPupil, rightEye, rightPupil);
 
-            // Accessoires
             if (config.hasHorns) {
-                const hornMat = new THREE.MeshStandardMaterial({ color: 0x221100 });
-                const hornGeo = new THREE.ConeGeometry(0.18, 1.1, 16);
+                const hornMat = new THREE.MeshStandardMaterial({ color: 0x1f2937 });
+                const hornGeo = new THREE.ConeGeometry(0.15, 0.9, 16);
                 const lHorn = new THREE.Mesh(hornGeo, hornMat);
-                lHorn.position.set(-0.7, 2.7, 0);
+                lHorn.position.set(-0.6, 2.3, 0);
                 lHorn.rotation.z = 0.4;
                 const rHorn = new THREE.Mesh(hornGeo, hornMat);
-                rHorn.position.set(0.7, 2.7, 0);
+                rHorn.position.set(0.6, 2.3, 0);
                 rHorn.rotation.z = -0.4;
                 monsterGroup.add(lHorn, rHorn);
             }
@@ -303,106 +329,71 @@
                 const hatGroup = new THREE.Group();
                 const hatMat = new THREE.MeshStandardMaterial({ color: 0xdc2626 });
                 const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
-                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.4, 32), hatMat);
-                cone.position.set(0, 3.1, 0);
+                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.2, 32), hatMat);
+                cone.position.set(0, 2.7, 0);
                 cone.rotation.z = -0.2;
-                const base = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.25, 32), whiteMat);
-                base.position.set(0, 2.4, 0);
-                const pompom = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), whiteMat);
-                pompom.position.set(-0.25, 3.7, 0);
+                const base = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.2, 32), whiteMat);
+                base.position.set(0, 2.1, 0);
+                const pompom = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), whiteMat);
+                pompom.position.set(-0.2, 3.3, 0);
                 hatGroup.add(cone, base, pompom);
                 monsterGroup.add(hatGroup);
             }
 
-            // Guirlande lumineuse autour du monstre
-            const lightsGroup = new THREE.Group();
-            const colors = [0xff0000, 0x00ff00, 0xffff00, 0x00ffff];
-            for (let i = 0; i < 10; i++) {
-                const angle = (i / 10) * Math.PI * 2;
-                const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), new THREE.MeshBasicMaterial({ color: colors[i % colors.length] }));
-                bulb.position.set(Math.cos(angle) * 1.2, 0.8 + Math.sin(i * 2) * 0.4, Math.sin(angle) * 1.2);
-                lightsGroup.add(bulb);
-            }
-            monsterGroup.add(lightsGroup);
-
             scene.add(monsterGroup);
         }
 
-        // Lancer la partie
-        function startGame() {
+        function startCozyGame() {
             gameState = 'PLAYING';
-            score = 0;
-            lives = 3;
-            timeLeft = 45;
-            targetMonsterX = 0;
+            giftsCollected = 0;
+            monsterPos = { x: 0, z: 6 };
 
             document.getElementById('menu-screen').classList.add('hidden');
             document.getElementById('game-hud').classList.remove('hidden');
-            document.getElementById('gameover-screen').classList.add('hidden');
+            document.getElementById('victory-screen').classList.add('hidden');
 
-            document.getElementById('score-display').innerText = score;
-            document.getElementById('lives-display').innerText = lives;
-            document.getElementById('timer-display').innerText = timeLeft + 's';
+            document.getElementById('gifts-collected').innerText = `0 / ${totalGiftsNeeded}`;
+            document.getElementById('tree-status').innerText = 'Endormi...';
 
-            // Nettoyer les anciens objets
-            collectibles.forEach(c => scene.remove(c.mesh));
-            collectibles = [];
+            // Nettoyer anciens cadeaux
+            gifts.forEach(g => scene.remove(g.mesh));
+            gifts = [];
 
-            if (gameTimerInterval) clearInterval(gameTimerInterval);
-            gameTimerInterval = setInterval(() => {
-                timeLeft--;
-                document.getElementById('timer-display').innerText = timeLeft + 's';
-                if (timeLeft <= 0) {
-                    endGame(true);
-                }
-            }, 1000);
-        }
+            // Spawner les cadeaux dans le village
+            for (let i = 0; i < totalGiftsNeeded; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 5 + Math.random() * 11;
+                const x = Math.cos(angle) * dist;
+                const z = Math.sin(angle) * dist;
 
-        // Fin de partie
-        function endGame(isVictory) {
-            gameState = 'GAMEOVER';
-            clearInterval(gameTimerInterval);
-            document.getElementById('game-hud').classList.add('hidden');
-            document.getElementById('gameover-screen').classList.remove('hidden');
+                const giftGeo = new THREE.BoxGeometry(0.7, 0.7, 0.7);
+                const giftMat = new THREE.MeshStandardMaterial({ color: Math.random() * 0xffffff, roughness: 0.3 });
+                const mesh = new THREE.Mesh(giftGeo, giftMat);
+                mesh.position.set(x, 0.35, z);
+                mesh.castShadow = true;
+                scene.add(mesh);
 
-            document.getElementById('final-score').innerText = score;
-            if (isVictory) {
-                document.getElementById('end-icon').innerText = '🏆';
-                document.getElementById('end-title').innerText = 'Victoire Féerique !';
-            } else {
-                document.getElementById('end-icon').innerText = '💥';
-                document.getElementById('end-title').innerText = 'Oups ! Plus de vies';
+                gifts.push({ mesh, collected: false });
             }
         }
 
-        function returnToMenu() {
+        function handleKey(e, isDown) {
+            if (e.key === 'ArrowUp' || e.key === 'z' || e.key === 'Z') keys.forward = isDown;
+            if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.backward = isDown;
+            if (e.key === 'ArrowLeft' || e.key === 'q' || e.key === 'Q') keys.left = isDown;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = isDown;
+        }
+
+        function returnToLounge() {
             gameState = 'MENU';
-            document.getElementById('gameover-screen').classList.add('hidden');
+            document.getElementById('game-hud').classList.add('hidden');
+            document.getElementById('victory-screen').classList.add('hidden');
             document.getElementById('menu-screen').classList.remove('hidden');
-            collectibles.forEach(c => scene.remove(c.mesh));
-            collectibles = [];
+            gifts.forEach(g => scene.remove(g.mesh));
+            gifts = [];
             buildMonster(selectedMonsterType);
         }
 
-        // Spawner un cadeau ou un charbon maudit
-        function spawnCollectible() {
-            const isCoal = Math.random() < 0.25; // 25% de chance d'avoir du charbon (piège)
-            const geo = isCoal ? new THREE.DodecahedronGeometry(0.6, 0) : new THREE.BoxGeometry(0.8, 0.8, 0.8);
-            const mat = new THREE.MeshStandardMaterial({
-                color: isCoal ? 0x111111 : Math.random() * 0xffffff,
-                roughness: 0.3,
-                metalness: 0.2
-            });
-
-            const mesh = new THREE.Mesh(geo, mat);
-            const xPos = (Math.random() - 0.5) * 10;
-            mesh.position.set(xPos, 15, (Math.random() - 0.5) * 2);
-            scene.add(mesh);
-
-            collectibles.push({ mesh, isCoal, speed: 0.08 + Math.random() * 0.06 });
-        }
-
-        // Boucle principale du jeu 3D
         function animate() {
             requestAnimationFrame(animate);
 
@@ -412,8 +403,8 @@
             if (snowParticles) {
                 const pos = snowParticles.geometry.attributes.position.array;
                 for (let i = 1; i < pos.length; i += 3) {
-                    pos[i] -= 0.06;
-                    if (pos[i] < 0) pos[i] = 35;
+                    pos[i] -= 0.05;
+                    if (pos[i] < 0) pos[i] = 30;
                 }
                 snowParticles.geometry.attributes.position.needsUpdate = true;
             }
@@ -421,59 +412,61 @@
             if (gameState === 'MENU') {
                 if (monsterGroup) {
                     monsterGroup.rotation.y = elapsedTime * 0.8;
-                    monsterGroup.position.y = Math.sin(elapsedTime * 3) * 0.2;
+                    monsterGroup.position.y = Math.sin(elapsedTime * 3) * 0.15;
                 }
             } else if (gameState === 'PLAYING') {
-                // Contrôles du monstre
-                if (keys.left) targetMonsterX -= 0.2;
-                if (keys.right) targetMonsterX += 0.2;
-                // Contrôle souris / tactile fluide
-                targetMonsterX += (mouseX * 5.5 - targetMonsterX) * 0.1;
+                // Déplacement du monstre dans le village
+                const speed = 0.12;
+                if (keys.forward) { monsterPos.z -= speed; monsterAngle = Math.PI; }
+                if (keys.backward) { monsterPos.z += speed; monsterAngle = 0; }
+                if (keys.left) { monsterPos.x -= speed; monsterAngle = Math.PI / 2; }
+                if (keys.right) { monsterPos.x += speed; monsterAngle = -Math.PI / 2; }
 
-                // Limites de l'écran
-                targetMonsterX = Math.max(-5.5, Math.min(5.5, targetMonsterX));
+                // Limites du village
+                monsterPos.x = Math.max(-18, Math.min(18, monsterPos.x));
+                monsterPos.z = Math.max(-18, Math.min(18, monsterPos.z));
+
                 if (monsterGroup) {
-                    monsterGroup.position.x += (targetMonsterX - monsterGroup.position.x) * 0.2;
-                    monsterGroup.position.y = Math.abs(Math.sin(elapsedTime * 10)) * 0.3;
-                    monsterGroup.rotation.y = (monsterGroup.position.x - targetMonsterX) * 0.3;
+                    monsterGroup.position.x = monsterPos.x;
+                    monsterGroup.position.z = monsterPos.z;
+                    monsterGroup.position.y = Math.abs(Math.sin(elapsedTime * 8)) * 0.2;
                 }
 
-                // Spawn d'objets
-                spawnIntervalTimer++;
-                if (spawnIntervalTimer > 35) {
-                    spawnCollectible();
-                    spawnIntervalTimer = 0;
-                }
+                // Suivi caméra doux
+                camera.position.x += (monsterPos.x - camera.position.x) * 0.08;
+                camera.position.z += (monsterPos.z + 12 - camera.position.z) * 0.08;
+                camera.lookAt(monsterPos.x, 1.5, monsterPos.z);
 
-                // Mettre à jour les cadeaux et charbons
-                for (let i = collectibles.length - 1; i >= 0; i--) {
-                    const c = collectibles[i];
-                    c.mesh.position.y -= c.speed;
-                    c.mesh.rotation.x += 0.03;
-                    c.mesh.rotation.y += 0.04;
+                // Animation des cadeaux au sol
+                gifts.forEach(g => {
+                    if (!g.collected) {
+                        g.mesh.rotation.y += 0.02;
+                        g.mesh.position.y = 0.35 + Math.sin(elapsedTime * 4 + g.mesh.position.x) * 0.1;
 
-                    // Collision avec le monstre
-                    if (monsterGroup && c.mesh.position.distanceTo(monsterGroup.position) < 1.6) {
-                        scene.remove(c.mesh);
-                        collectibles.splice(i, 1);
+                        // Vérifier collision avec le monstre
+                        const dx = monsterPos.x - g.mesh.position.x;
+                        const dz = monsterPos.z - g.mesh.position.z;
+                        if (Math.sqrt(dx*dx + dz*dz) < 1.2) {
+                            g.collected = true;
+                            scene.remove(g.mesh);
+                            giftsCollected++;
 
-                        if (c.isCoal) {
-                            lives--;
-                            document.getElementById('lives-display').innerText = lives;
-                            if (lives <= 0) {
-                                endGame(false);
+                            document.getElementById('gifts-collected').innerText = `${giftsCollected} / ${totalGiftsNeeded}`;
+
+                            if (giftsCollected <= 4) document.getElementById('tree-status').innerText = 'Premières lumières ✨';
+                            else if (giftsCollected <= 8) document.getElementById('tree-status').innerText = 'Guirlandes allumées 🌟';
+                            else document.getElementById('tree-status').innerText = 'Sapin Magique ! 🎄';
+
+                            if (giftsCollected >= totalGiftsNeeded) {
+                                setTimeout(() => {
+                                    gameState = 'VICTORY';
+                                    document.getElementById('game-hud').classList.add('hidden');
+                                    document.getElementById('victory-screen').classList.remove('hidden');
+                                }, 500);
                             }
-                        } else {
-                            score += 10;
-                            document.getElementById('score-display').innerText = score;
                         }
-                    } 
-                    // Sortie d'écran (bas)
-                    else if (c.mesh.position.y < -1) {
-                        scene.remove(c.mesh);
-                        collectibles.splice(i, 1);
                     }
-                }
+                });
             }
 
             renderer.render(scene, camera);
