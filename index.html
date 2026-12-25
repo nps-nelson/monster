@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Monster Christmas Run - Mobile Runner</title>
+    <title>Monster Christmas Run - Arcade 3D</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Three.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -13,7 +13,7 @@
         body { font-family: 'Poppins', sans-serif; overflow: hidden; background: #050814; color: #fff; user-select: none; -webkit-user-select: none; touch-action: none; }
         .glass-panel { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
         .glow-gold { text-shadow: 0 0 20px rgba(251, 191, 36, 0.8); }
-        @keyframes pulse-slow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes pulse-slow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
         .animate-pulse-slow { animation: pulse-slow 3s infinite ease-in-out; }
     </style>
 </head>
@@ -23,71 +23,137 @@
     <div id="canvas-container" class="absolute inset-0 z-0"></div>
 
     <!-- ÉCRAN ACCUEIL -->
-    <div id="menu-screen" class="absolute inset-0 z-30 flex flex-col items-center justify-center p-6 bg-gradient-to-b from-[#050814]/90 via-[#050814]/70 to-[#050814]/95 backdrop-blur-md">
-        <div class="glass-panel p-6 sm:p-8 rounded-3xl max-w-sm w-full text-center space-y-5 border border-emerald-500/30 animate-pulse-slow">
-            <div class="text-4xl">🏃‍♂️🎄</div>
-            <h1 class="christmas-font text-3xl sm:text-4xl text-emerald-400 glow-gold">Monster Run 3D</h1>
-            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                Cours à toute allure dans la neige façon Jumanji ! Glisse à gauche/droite pour changer de voie, vers le haut pour sauter, et vers le bas pour glisser sous les obstacles.
-            </p>
+    <div id="menu-screen" class="absolute inset-0 z-30 flex flex-col items-center justify-between p-5 bg-gradient-to-b from-[#050814]/90 via-[#050814]/75 to-[#050814]/95 backdrop-blur-md overflow-y-auto">
+        <div class="w-full max-w-sm text-center pt-2">
+            <div class="text-3xl">🎄🎅</div>
+            <h1 class="christmas-font text-3xl sm:text-4xl text-emerald-400 glow-gold">Monster Christmas Run</h1>
+            <div class="flex justify-center items-center space-x-4 mt-2 text-xs">
+                <span class="bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-500/40 text-emerald-300 font-bold">🎁 Pièces: <span id="menu-coins">0</span></span>
+            </div>
+        </div>
 
-            <!-- Choix du Monstre -->
+        <div class="glass-panel p-5 rounded-3xl max-w-sm w-full text-center space-y-4 border border-emerald-500/30 my-auto">
+            <!-- Choix du Monstre / Véhicule -->
             <div class="space-y-2 text-left">
-                <label class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Choisis ton coureur :</label>
+                <div class="flex justify-between items-center">
+                    <label class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Coureur & Véhicule :</label>
+                    <button onclick="openShop()" class="text-[10px] text-yellow-400 font-bold underline">🛒 Boutique / Garage</button>
+                </div>
                 <div class="grid grid-cols-3 gap-2">
-                    <button onclick="selectMonster('yeti')" id="card-yeti" class="monster-card p-2 rounded-xl border-2 border-emerald-500 bg-emerald-950/80 text-center transition cursor-pointer">
+                    <button onclick="selectRunner('yeti')" id="card-yeti" class="runner-card p-2 rounded-xl border-2 border-emerald-500 bg-emerald-950/80 text-center transition cursor-pointer">
                         <div class="text-xl">❄️</div>
                         <div class="font-bold text-[10px] text-white mt-1">Yéti</div>
                     </button>
-                    <button onclick="selectMonster('krampus')" id="card-krampus" class="monster-card p-2 rounded-xl border-2 border-transparent bg-slate-900/80 text-center transition cursor-pointer">
+                    <button onclick="selectRunner('krampus')" id="card-krampus" class="runner-card p-2 rounded-xl border-2 border-transparent bg-slate-900/80 text-center transition cursor-pointer">
                         <div class="text-xl">🦌</div>
                         <div class="font-bold text-[10px] text-white mt-1">Krampus</div>
                     </button>
-                    <button onclick="selectMonster('mutant')" id="card-mutant" class="monster-card p-2 rounded-xl border-2 border-transparent bg-slate-900/80 text-center transition cursor-pointer">
-                        <div class="text-xl">🌟</div>
-                        <div class="font-bold text-[10px] text-white mt-1">Mutant</div>
+                    <button onclick="selectRunner('car')" id="card-car" class="runner-card p-2 rounded-xl border-2 border-transparent bg-slate-900/80 text-center transition cursor-pointer">
+                        <div class="text-xl">🚗</div>
+                        <div class="font-bold text-[10px] text-white mt-1">Voiture</div>
                     </button>
                 </div>
             </div>
 
             <button onclick="startGame()" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 hover:from-emerald-500 text-white font-bold text-base rounded-2xl shadow-xl transition transform active:scale-95 border border-white/20">
-                🚀 COURIR MAINTENANT
+                🚀 JOUER MAINTENANT
             </button>
         </div>
-        <div class="mt-3 text-[10px] text-gray-400 text-center">Swipe sur l'écran tactile ou utilise les flèches du clavier</div>
+
+        <div class="text-[10px] text-gray-400 text-center pb-2">
+            Swipe ⬅️ ➡️ voies • ⬆️ sauter • ⬇️ glisser
+        </div>
     </div>
 
-    <!-- HUD DE JEU (Épuré mobile sans chevauchement, juste les scores et une icône pause) -->
+    <!-- HUD DE JEU (SANS ARRIÈRE-PLAN SUR LES CADRES, PURE TEXTE & ICÔNES) -->
     <div id="game-hud" class="absolute inset-0 z-25 pointer-events-none p-4 flex flex-col justify-between hidden">
         <div class="flex justify-between items-center w-full max-w-lg mx-auto">
-            <!-- Cadeaux -->
-            <div class="glass-panel px-4 py-2 rounded-2xl border border-emerald-500/40 flex items-center space-x-2 shadow-lg">
-                <span class="text-xl">🎁</span>
-                <div>
-                    <div class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Cadeaux</div>
-                    <div id="hud-score" class="christmas-font text-2xl text-emerald-300 glow-gold">0</div>
-                </div>
+            <!-- Cadeaux / Score (Sans fond) -->
+            <div class="flex items-center space-x-1.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                <span class="text-2xl">🎁</span>
+                <div class="christmas-font text-2xl text-emerald-300 glow-gold" id="hud-score">0</div>
             </div>
 
-            <!-- Vies -->
-            <div class="glass-panel px-4 py-2 rounded-2xl border border-red-500/40 flex items-center space-x-2 shadow-lg">
-                <span class="text-xl">❤️</span>
-                <div>
-                    <div class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Vies</div>
-                    <div id="hud-lives" class="christmas-font text-2xl text-red-400">3</div>
-                </div>
+            <!-- Pièces (Sans fond) -->
+            <div class="flex items-center space-x-1.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                <span class="text-2xl">🪙</span>
+                <div class="christmas-font text-2xl text-yellow-300 glow-gold" id="hud-coins">0</div>
             </div>
 
-            <!-- Bouton Pause Icone Seul -->
-            <button onclick="togglePause()" class="pointer-events-auto glass-panel p-3 rounded-2xl hover:bg-slate-800 transition text-white border border-white/20 shadow-lg active:scale-90">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <!-- Bouton Pause (Juste l'icône, sans fond) -->
+            <button onclick="togglePause()" class="pointer-events-auto p-2 text-white hover:text-emerald-400 transition active:scale-90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </button>
         </div>
 
-        <!-- Astuce mobile bas d'écran -->
         <div class="text-center pb-2 pointer-events-none">
-            <div class="glass-panel inline-block px-4 py-1.5 rounded-full text-[10px] text-gray-300 border border-white/10 opacity-70">
-                👆 Swipe ⬅️ ➡️ voies • ⬆️ sauter • ⬇️ glisser
+            <div class="inline-block px-4 py-1 rounded-full text-[10px] text-gray-300 bg-black/40 backdrop-blur-sm border border-white/10 opacity-80">
+                👆 Swipe ⬅️ ➡️ • ⬆️ Saut • ⬇️ Glisse
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL BOUTIQUE / GARAGE -->
+    <div id="shop-modal" class="absolute inset-0 z-40 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden">
+        <div class="glass-panel p-6 rounded-3xl max-w-sm w-full text-center space-y-4 border border-yellow-500/40">
+            <div class="text-3xl">🛒✨</div>
+            <h2 class="christmas-font text-3xl text-yellow-400 glow-gold">Boutique & Garage</h2>
+            <p class="text-xs text-gray-300">Achète de nouveaux coureurs et véhicules avec tes pièces !</p>
+            
+            <div class="space-y-2 max-h-56 overflow-y-auto pr-1 text-left text-xs">
+                <div class="flex justify-between items-center bg-slate-900/80 p-2.5 rounded-xl border border-white/10">
+                    <div>🎅 Père Noël (Perso)</div>
+                    <button onclick="buyItem('santa', 100)" id="btn-santa" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 text-white font-bold rounded-lg text-[10px]">100 🪙</button>
+                </div>
+                <div class="flex justify-between items-center bg-slate-900/80 p-2.5 rounded-xl border border-white/10">
+                    <div>🚲 Vélo de Neige</div>
+                    <button onclick="buyItem('bike', 200)" id="btn-bike" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 text-white font-bold rounded-lg text-[10px]">200 🪙</button>
+                </div>
+                <div class="flex justify-between items-center bg-slate-900/80 p-2.5 rounded-xl border border-white/10">
+                    <div>✈️ Traîneau Volant</div>
+                    <button onclick="buyItem('plane', 500)" id="btn-plane" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 text-white font-bold rounded-lg text-[10px]">500 🪙</button>
+                </div>
+            </div>
+
+            <button onclick="closeShop()" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl shadow-lg transition">
+                Fermer
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL CADEAU MYSTÈRE (3 BOÎTES AU CHOIX) -->
+    <div id="mystery-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/90 backdrop-blur-md hidden">
+        <div class="glass-panel p-6 rounded-3xl max-w-sm w-full text-center space-y-4 border border-emerald-500/40">
+            <div class="text-4xl animate-bounce">🎁✨</div>
+            <h2 class="christmas-font text-3xl text-emerald-400 glow-gold">Boîte Mystère !</h2>
+            <p class="text-xs text-gray-300">Choisis l'un des 3 cadeaux magiques pour découvrir ton gain surprise :</p>
+            
+            <div class="grid grid-cols-3 gap-3 py-3">
+                <button onclick="pickMysteryBox(0)" class="mystery-box p-4 bg-emerald-950/80 hover:bg-emerald-900 rounded-2xl border-2 border-emerald-500 text-3xl shadow-xl transition transform active:scale-95 cursor-pointer">🎁</button>
+                <button onclick="pickMysteryBox(1)" class="mystery-box p-4 bg-emerald-950/80 hover:bg-emerald-900 rounded-2xl border-2 border-emerald-500 text-3xl shadow-xl transition transform active:scale-95 cursor-pointer">🎁</button>
+                <button onclick="pickMysteryBox(2)" class="mystery-box p-4 bg-emerald-950/80 hover:bg-emerald-900 rounded-2xl border-2 border-emerald-500 text-3xl shadow-xl transition transform active:scale-95 cursor-pointer">🎁</button>
+            </div>
+
+            <div id="mystery-result" class="text-sm font-bold text-yellow-300 h-6"></div>
+        </div>
+    </div>
+
+    <!-- MODAL REVIVE (PRIX DOUBLÉ À CHAQUE FOIS) -->
+    <div id="revive-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden">
+        <div class="glass-panel p-6 rounded-3xl max-w-sm w-full text-center space-y-4 border border-red-500/40">
+            <div class="text-4xl">💥</div>
+            <h2 class="christmas-font text-3xl text-red-400">Oups, Crash !</h2>
+            <p class="text-xs text-gray-300">Veux-tu payer pour continuer ta course et sauver ton score ?</p>
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-white/10 text-xs">
+                Coût pour continuer : <span id="revive-cost" class="font-bold text-yellow-400 text-sm">50</span> 🪙
+            </div>
+            <div class="space-y-2 pt-2">
+                <button onclick="payToRevive()" class="w-full py-3 bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 text-white font-bold rounded-xl shadow-xl transition">
+                    ✨ Continuer la course
+                </button>
+                <button onclick="confirmGameOver()" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-gray-300 text-xs font-bold rounded-xl shadow-lg transition border border-white/10">
+                    Abandonner
+                </button>
             </div>
         </div>
     </div>
@@ -95,7 +161,7 @@
     <!-- MODAL PAUSE -->
     <div id="pause-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden">
         <div class="glass-panel p-6 rounded-3xl max-w-xs w-full text-center space-y-4 border border-emerald-500/40">
-            <h2 class="christmas-font text-3xl text-emerald-400 glow-gold">Jeu en Pause</h2>
+            <h2 class="christmas-font text-3xl text-emerald-400 glow-gold">Pause</h2>
             <div class="space-y-2 pt-2">
                 <button onclick="togglePause()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg transition">
                     ▶️ Reprendre
@@ -110,15 +176,20 @@
         </div>
     </div>
 
-    <!-- ÉCRAN GAME OVER -->
+    <!-- ÉCRAN GAME OVER FINAL -->
     <div id="gameover-screen" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden">
         <div class="glass-panel p-6 sm:p-8 rounded-3xl max-w-sm w-full text-center space-y-5 border border-red-500/40">
-            <div class="text-5xl animate-bounce">💥🎄</div>
-            <h2 class="christmas-font text-4xl text-red-400">Fin de Partie !</h2>
-            <p class="text-gray-300 text-xs">Ton monstre a heurté un obstacle sur la piste givrée.</p>
-            <div class="bg-slate-900/80 p-4 rounded-2xl border border-white/10">
-                <div class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Cadeaux collectés</div>
-                <div id="final-score" class="christmas-font text-4xl text-emerald-400 glow-gold mt-1">0</div>
+            <div class="text-5xl animate-bounce">🎄🏁</div>
+            <h2 class="christmas-font text-4xl text-red-400">Fin de Partie</h2>
+            <div class="bg-slate-900/80 p-4 rounded-2xl border border-white/10 space-y-2">
+                <div>
+                    <div class="text-[10px] text-gray-400 uppercase font-bold">Cadeaux collectés</div>
+                    <div id="final-score" class="christmas-font text-3xl text-emerald-400 glow-gold">0</div>
+                </div>
+                <div>
+                    <div class="text-[10px] text-gray-400 uppercase font-bold">Pièces gagnées</div>
+                    <div id="final-coins" class="christmas-font text-2xl text-yellow-300">0</div>
+                </div>
             </div>
             <div class="space-y-2 pt-2">
                 <button onclick="restartGame()" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-bold rounded-xl shadow-xl transition">
@@ -131,24 +202,24 @@
         </div>
     </div>
 
-    <!-- Script Principal 3D Runner -->
+    <!-- Script Principal 3D Runner Planifié & Économie -->
     <script>
-        let scene, camera, renderer, monsterGroup;
+        let scene, camera, renderer, runnerGroup;
         let snowParticles;
-        let selectedMonsterType = 'yeti';
+        let selectedRunnerType = 'yeti';
         let clock = new THREE.Clock();
 
-        let gameState = 'MENU'; // 'MENU', 'PLAYING', 'PAUSED', 'GAMEOVER'
+        let gameState = 'MENU'; // 'MENU', 'PLAYING', 'PAUSED', 'REVIVE', 'GAMEOVER', 'MYSTERY'
         let score = 0;
-        let lives = 3;
-        let gameSpeed = 0.38;
+        let coins = parseInt(localStorage.getItem('monster_coins') || '100');
+        let gameSpeed = 0.35;
+        let reviveCost = 50;
 
-        // Piste et voies (3 voies : -2.2, 0, 2.2)
+        // Piste (3 voies : -2.2, 0, 2.2)
         const lanes = [-2.2, 0, 2.2];
-        let currentLaneIndex = 1; // Milieu
+        let currentLaneIndex = 1;
         let targetX = 0;
 
-        // États du joueur (Saut, Glissade)
         let isJumping = false;
         let jumpVelocity = 0;
         let isSliding = false;
@@ -157,11 +228,15 @@
         let obstacles = [];
         let collectibles = [];
         let roadSegments = [];
+        let spawnTimer = 0;
 
-        const monsterConfigs = {
-            yeti: { color: 0x10b981, bodyType: 'sphere', hasHorns: false, hasHat: true },
-            krampus: { color: 0xef4444, bodyType: 'cylinder', hasHorns: true, hasHat: false },
-            mutant: { color: 0x8b5cf6, bodyType: 'dodecahedron', hasHorns: true, hasHat: true }
+        const runnerConfigs = {
+            yeti: { color: 0x10b981, type: 'monster', hasHorns: false },
+            krampus: { color: 0xef4444, type: 'monster', hasHorns: true },
+            car: { color: 0x3b82f6, type: 'car' },
+            santa: { color: 0xdc2626, type: 'santa' },
+            bike: { color: 0xf59e0b, type: 'bike' },
+            plane: { color: 0x6366f1, type: 'plane' }
         };
 
         function init() {
@@ -170,9 +245,10 @@
             scene = new THREE.Scene();
             scene.fog = new THREE.FogExp2(0x050814, 0.022);
 
+            // Caméra parfaitement centrée suivant le coureur
             camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.set(0, 3.2, 5.5);
-            camera.lookAt(0, 0.8, -2);
+            camera.position.set(0, 3.0, 5.2);
+            camera.lookAt(0, 0.6, -2);
 
             renderer = new THREE.WebGLRenderer({ antialias: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
@@ -180,7 +256,6 @@
             renderer.shadowMap.enabled = true;
             container.appendChild(renderer.domElement);
 
-            // Lumières
             const ambient = new THREE.AmbientLight(0xdbeafe, 0.7);
             scene.add(ambient);
 
@@ -190,20 +265,26 @@
 
             createRoad();
             createSnow();
-            buildMonster(selectedMonsterType);
+            buildRunner(selectedRunnerType);
             setupControls();
+            updateUI();
 
             window.addEventListener('resize', onWindowResize);
             animate();
+        }
+
+        function updateUI() {
+            document.getElementById('menu-coins').innerText = coins;
+            document.getElementById('hud-coins').innerText = coins;
+            document.getElementById('hud-score').innerText = score;
         }
 
         function createRoad() {
             const roadMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 });
             const snowSideMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
 
-            for (let i = 0; i < 20; i++) {
+            for (let i = 0; i < 22; i++) {
                 const segmentGroup = new THREE.Group();
-                
                 const roadMesh = new THREE.Mesh(new THREE.PlaneGeometry(8, 10), roadMat);
                 roadMesh.rotation.x = -Math.PI / 2;
                 roadMesh.receiveShadow = true;
@@ -222,7 +303,7 @@
         }
 
         function createSnow() {
-            const count = 1000;
+            const count = 900;
             const geo = new THREE.BufferGeometry();
             const pos = new Float32Array(count * 3);
             for (let i = 0; i < count * 3; i += 3) {
@@ -231,85 +312,62 @@
                 pos[i+2] = (Math.random() - 0.5) * 60;
             }
             geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-            const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.15, transparent: true, opacity: 0.8 });
+            const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.14, transparent: true, opacity: 0.8 });
             snowParticles = new THREE.Points(geo, mat);
             scene.add(snowParticles);
         }
 
-        function selectMonster(type) {
-            selectedMonsterType = type;
-            document.querySelectorAll('.monster-card').forEach(card => {
+        function selectRunner(type) {
+            selectedRunnerType = type;
+            document.querySelectorAll('.runner-card').forEach(card => {
                 card.classList.remove('border-emerald-500', 'bg-emerald-950/80');
                 card.classList.add('border-transparent', 'bg-slate-900/80');
             });
-            document.getElementById('card-' + type).classList.remove('border-transparent', 'bg-slate-900/80');
-            document.getElementById('card-' + type).classList.add('border-emerald-500', 'bg-emerald-950/80');
-            buildMonster(type);
+            const cardElem = document.getElementById('card-' + type);
+            if (cardElem) {
+                cardElem.classList.remove('border-transparent', 'bg-slate-900/80');
+                cardElem.classList.add('border-emerald-500', 'bg-emerald-950/80');
+            }
+            buildRunner(type);
         }
 
-        function buildMonster(type) {
-            if (monsterGroup) scene.remove(monsterGroup);
-            monsterGroup = new THREE.Group();
+        function buildRunner(type) {
+            if (runnerGroup) scene.remove(runnerGroup);
+            runnerGroup = new THREE.Group();
 
-            const config = monsterConfigs[type];
+            const config = runnerConfigs[type] || runnerConfigs.yeti;
             const mainMat = new THREE.MeshStandardMaterial({ color: config.color, roughness: 0.4 });
 
-            let bodyGeo;
-            if (config.bodyType === 'sphere') bodyGeo = new THREE.SphereGeometry(0.85, 32, 32);
-            else if (config.bodyType === 'cylinder') bodyGeo = new THREE.CylinderGeometry(0.45, 0.75, 1.7, 32);
-            else bodyGeo = new THREE.DodecahedronGeometry(0.75, 1);
+            if (config.type === 'car') {
+                const carBody = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.6, 2.2), mainMat);
+                carBody.position.y = 0.5;
+                carBody.castShadow = true;
+                runnerGroup.add(carBody);
+            } else if (config.type === 'plane') {
+                const planeBody = new THREE.Mesh(new THREE.ConeGeometry(0.5, 2.2, 16), mainMat);
+                planeBody.rotation.x = Math.PI / 2;
+                planeBody.position.y = 0.8;
+                runnerGroup.add(planeBody);
+            } else {
+                // Monstre / Personnage
+                const bodyGeo = new THREE.SphereGeometry(0.75, 32, 32);
+                const body = new THREE.Mesh(bodyGeo, mainMat);
+                body.position.y = 0.75;
+                body.castShadow = true;
+                runnerGroup.add(body);
 
-            const body = new THREE.Mesh(bodyGeo, mainMat);
-            body.position.y = 0.85;
-            body.castShadow = true;
-            monsterGroup.add(body);
-
-            // Yeux
-            const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffff00 });
-            const pupilMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
-            const lEye = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), eyeMat);
-            lEye.position.set(-0.2, 1.2, 0.65);
-            const lPupil = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 16), pupilMat);
-            lPupil.position.set(-0.2, 1.2, 0.72);
-
-            const rEye = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), eyeMat);
-            rEye.position.set(0.2, 1.2, 0.65);
-            const rPupil = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 16), pupilMat);
-            rPupil.position.set(0.2, 1.2, 0.72);
-            monsterGroup.add(lEye, lPupil, rEye, rPupil);
-
-            if (config.hasHorns) {
-                const hornMat = new THREE.MeshStandardMaterial({ color: 0x1f2937 });
-                const hornGeo = new THREE.ConeGeometry(0.09, 0.6, 16);
-                const lH = new THREE.Mesh(hornGeo, hornMat);
-                lH.position.set(-0.35, 1.6, 0);
-                lH.rotation.z = 0.3;
-                const rH = new THREE.Mesh(hornGeo, hornMat);
-                rH.position.set(0.35, 1.6, 0);
-                rH.rotation.z = -0.3;
-                monsterGroup.add(lH, rH);
+                const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffff00 });
+                const lEye = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), eyeMat);
+                lEye.position.set(-0.2, 1.0, 0.6);
+                const rEye = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), eyeMat);
+                rEye.position.set(0.2, 1.0, 0.6);
+                runnerGroup.add(lEye, rEye);
             }
 
-            if (config.hasHat) {
-                const hatGroup = new THREE.Group();
-                const hatMat = new THREE.MeshStandardMaterial({ color: 0xdc2626 });
-                const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
-                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.4, 0.9, 32), hatMat);
-                cone.position.set(0, 1.9, 0);
-                cone.rotation.z = -0.15;
-                const base = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.12, 32), whiteMat);
-                base.position.set(0, 1.45, 0);
-                const pom = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16), whiteMat);
-                pom.position.set(-0.12, 2.35, 0);
-                hatGroup.add(cone, base, pom);
-                monsterGroup.add(hatGroup);
-            }
-
-            monsterGroup.position.set(0, 0, 0);
-            scene.add(monsterGroup);
+            runnerGroup.position.set(0, 0, 0);
+            scene.add(runnerGroup);
         }
 
-        // Contrôles Swipes Android & Clavier
         function setupControls() {
             let touchStartX = 0;
             let touchStartY = 0;
@@ -360,7 +418,7 @@
         function jump() {
             if (!isJumping && !isSliding) {
                 isJumping = true;
-                jumpVelocity = 0.23;
+                jumpVelocity = 0.22;
             }
         }
 
@@ -368,32 +426,32 @@
             if (!isJumping && !isSliding) {
                 isSliding = true;
                 slideTimer = 35;
-                if (monsterGroup) monsterGroup.scale.set(1.2, 0.45, 1.2);
+                if (runnerGroup) runnerGroup.scale.set(1.2, 0.45, 1.2);
             }
         }
 
         function startGame() {
             gameState = 'PLAYING';
             score = 0;
-            lives = 3;
-            gameSpeed = 0.38;
+            gameSpeed = 0.35;
             currentLaneIndex = 1;
             targetX = 0;
-            isJumping = false;
-            isSliding = false;
+            reviveCost = 50;
 
             document.getElementById('menu-screen').classList.add('hidden');
             document.getElementById('pause-modal').classList.add('hidden');
+            document.getElementById('revive-modal').classList.add('hidden');
             document.getElementById('gameover-screen').classList.add('hidden');
+            document.getElementById('mystery-modal').classList.add('hidden');
+            document.getElementById('shop-modal').classList.add('hidden');
             document.getElementById('game-hud').classList.remove('hidden');
-
-            document.getElementById('hud-score').innerText = score;
-            document.getElementById('hud-lives').innerText = lives;
 
             obstacles.forEach(o => scene.remove(o.mesh));
             collectibles.forEach(c => scene.remove(c.mesh));
             obstacles = [];
             collectibles = [];
+
+            updateUI();
         }
 
         function togglePause() {
@@ -413,39 +471,127 @@
         function returnHome() {
             gameState = 'MENU';
             document.getElementById('pause-modal').classList.add('hidden');
+            document.getElementById('revive-modal').classList.add('hidden');
             document.getElementById('gameover-screen').classList.add('hidden');
+            document.getElementById('mystery-modal').classList.add('hidden');
+            document.getElementById('shop-modal').classList.add('hidden');
             document.getElementById('game-hud').classList.add('hidden');
             document.getElementById('menu-screen').classList.remove('hidden');
-            buildMonster(selectedMonsterType);
+            buildRunner(selectedRunnerType);
+            updateUI();
         }
 
-        function spawnSpawner() {
-            const lane = Math.floor(Math.random() * 3);
-            const zPos = -70;
+        function openShop() {
+            document.getElementById('shop-modal').classList.remove('hidden');
+        }
 
-            if (Math.random() > 0.42) {
-                // Cadeau
-                const giftGeo = new THREE.BoxGeometry(0.65, 0.65, 0.65);
-                const giftMat = new THREE.MeshStandardMaterial({ color: Math.random() * 0xffffff, roughness: 0.3 });
-                const mesh = new THREE.Mesh(giftGeo, giftMat);
-                mesh.position.set(lanes[lane], 0.5, zPos);
-                mesh.castShadow = true;
-                scene.add(mesh);
-                collectibles.push({ mesh, lane, collected: false });
+        function closeShop() {
+            document.getElementById('shop-modal').classList.add('hidden');
+        }
+
+        function buyItem(item, price) {
+            if (coins >= price) {
+                coins -= price;
+                localStorage.setItem('monster_coins', coins);
+                updateUI();
+                alert("Achat réussi ! Item débloqué 🎉");
+                if (item === 'santa' || item === 'bike' || item === 'plane') {
+                    selectedRunnerType = item;
+                    buildRunner(item);
+                }
             } else {
-                // Obstacle (Sapin bas ou Rocher de charbon haut)
-                const isTall = Math.random() > 0.5;
-                const obsGeo = isTall ? new THREE.ConeGeometry(0.75, 2.0, 16) : new THREE.DodecahedronGeometry(0.75);
-                const obsMat = new THREE.MeshStandardMaterial({ color: isTall ? 0x065f46 : 0x1f2937, roughness: 0.7 });
-                const mesh = new THREE.Mesh(obsGeo, obsMat);
-                mesh.position.set(lanes[lane], isTall ? 1.0 : 0.75, zPos);
-                mesh.castShadow = true;
-                scene.add(mesh);
-                obstacles.push({ mesh, lane, isTall, passed: false });
+                alert("Pas assez de pièces ! 🪙");
             }
         }
 
-        let spawnTimer = 0;
+        // Planification propre de la piste (Génération ordonnée sans chevauchement bloquant 100% des voies)
+        function spawnPlannedObstacles() {
+            const zPos = -65;
+            // Choisir 1 ou 2 voies maximum pour laisser toujours au moins 1 voie libre
+            const freeLane = Math.floor(Math.random() * 3);
+
+            for (let lane = 0; lane < 3; lane++) {
+                if (lane === freeLane) {
+                    // Mettre un cadeau sur la voie libre un peu plus souvent
+                    if (Math.random() > 0.3) {
+                        const giftGeo = new THREE.BoxGeometry(0.6, 0.6, 0.6);
+                        const giftMat = new THREE.MeshStandardMaterial({ color: Math.random() * 0xffffff, roughness: 0.3 });
+                        const mesh = new THREE.Mesh(giftGeo, giftMat);
+                        mesh.position.set(lanes[lane], 0.4, zPos);
+                        scene.add(mesh);
+                        collectibles.push({ mesh, lane, collected: false });
+                    }
+                } else {
+                    // Obstacle sur les autres voies
+                    const isTall = Math.random() > 0.5;
+                    const obsGeo = isTall ? new THREE.ConeGeometry(0.7, 1.8, 16) : new THREE.DodecahedronGeometry(0.7);
+                    const obsMat = new THREE.MeshStandardMaterial({ color: isTall ? 0x047857 : 0x1f2937, roughness: 0.7 });
+                    const mesh = new THREE.Mesh(obsGeo, obsMat);
+                    mesh.position.set(lanes[lane], isTall ? 0.9 : 0.7, zPos);
+                    scene.add(mesh);
+                    obstacles.push({ mesh, lane, isTall, passed: false });
+                }
+            }
+        }
+
+        function triggerCrash() {
+            gameState = 'REVIVE';
+            document.getElementById('revive-cost').innerText = reviveCost;
+            document.getElementById('revive-modal').classList.remove('hidden');
+        }
+
+        function payToRevive() {
+            if (coins >= reviveCost) {
+                coins -= reviveCost;
+                localStorage.setItem('monster_coins', coins);
+                reviveCost *= 2; // Prix doublé pour la prochaine fois
+                updateUI();
+
+                document.getElementById('revive-modal').classList.add('hidden');
+                // Nettoyer les obstacles proches
+                obstacles.forEach(o => scene.remove(o.mesh));
+                obstacles = [];
+                gameState = 'PLAYING';
+            } else {
+                alert("Pas assez de pièces pour continuer !");
+                confirmGameOver();
+            }
+        }
+
+        function confirmGameOver() {
+            document.getElementById('revive-modal').classList.add('hidden');
+            gameState = 'GAMEOVER';
+            document.getElementById('game-hud').classList.add('hidden');
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('final-coins').innerText = Math.floor(score / 2);
+            coins += Math.floor(score / 2);
+            localStorage.setItem('monster_coins', coins);
+            document.getElementById('gameover-screen').classList.remove('hidden');
+        }
+
+        function triggerMysteryBox() {
+            gameState = 'MYSTERY';
+            document.getElementById('mystery-result').innerText = '';
+            document.getElementById('mystery-modal').classList.remove('hidden');
+        }
+
+        function pickMysteryBox(index) {
+            const rewards = [
+                { text: "+100 Pièces 🪙 !", coins: 100 },
+                { text: "+50 Pièces 🪙 !", coins: 50 },
+                { text: "Bonus Spécial Vélo débloqué ! 🚲", coins: 200 }
+            ];
+            const reward = rewards[Math.floor(Math.random() * rewards.length)];
+            coins += reward.coins;
+            localStorage.setItem('monster_coins', coins);
+            updateUI();
+
+            document.getElementById('mystery-result').innerText = reward.text;
+            setTimeout(() => {
+                document.getElementById('mystery-modal').classList.add('hidden');
+                returnHome();
+            }, 1800);
+        }
 
         function animate() {
             requestAnimationFrame(animate);
@@ -462,27 +608,27 @@
             }
 
             if (gameState === 'MENU') {
-                if (monsterGroup) {
-                    monsterGroup.rotation.y = elapsedTime * 1.2;
-                    monsterGroup.position.y = Math.sin(elapsedTime * 4) * 0.15;
+                if (runnerGroup) {
+                    runnerGroup.rotation.y = elapsedTime * 1.2;
+                    runnerGroup.position.y = Math.sin(elapsedTime * 4) * 0.15;
                 }
             } else if (gameState === 'PLAYING') {
-                gameSpeed += 0.00012;
+                gameSpeed += 0.0001;
 
                 roadSegments.forEach(seg => {
                     seg.position.z += gameSpeed;
                     if (seg.position.z > 10) {
-                        seg.position.z -= 200;
+                        seg.position.z -= 220;
                     }
                 });
 
-                monsterGroup.position.x += (targetX - monsterGroup.position.x) * 0.25;
+                runnerGroup.position.x += (targetX - runnerGroup.position.x) * 0.25;
 
                 if (isJumping) {
-                    monsterGroup.position.y += jumpVelocity;
+                    runnerGroup.position.y += jumpVelocity;
                     jumpVelocity -= 0.016;
-                    if (monsterGroup.position.y <= 0) {
-                        monsterGroup.position.y = 0;
+                    if (runnerGroup.position.y <= 0) {
+                        runnerGroup.position.y = 0;
                         isJumping = false;
                     }
                 }
@@ -491,19 +637,13 @@
                     slideTimer--;
                     if (slideTimer <= 0) {
                         isSliding = false;
-                        if (monsterGroup) monsterGroup.scale.set(1, 1, 1);
+                        if (runnerGroup) runnerGroup.scale.set(1, 1, 1);
                     }
                 }
 
-                if (!isJumping) {
-                    monsterGroup.rotation.z = Math.sin(elapsedTime * 22) * 0.06;
-                } else {
-                    monsterGroup.rotation.z = 0;
-                }
-
                 spawnTimer += gameSpeed;
-                if (spawnTimer > 3.2) {
-                    spawnSpawner();
+                if (spawnTimer > 3.0) {
+                    spawnPlannedObstacles();
                     spawnTimer = 0;
                 }
 
@@ -513,13 +653,18 @@
                     c.mesh.position.z += gameSpeed;
                     c.mesh.rotation.y += 0.04;
 
-                    if (!c.collected && Math.abs(c.mesh.position.z - monsterGroup.position.z) < 0.75 && c.lane === currentLaneIndex) {
-                        if (monsterGroup.position.y < 1.4) {
+                    if (!c.collected && Math.abs(c.mesh.position.z - runnerGroup.position.z) < 0.75 && c.lane === currentLaneIndex) {
+                        if (runnerGroup.position.y < 1.3) {
                             c.collected = true;
                             scene.remove(c.mesh);
                             collectibles.splice(i, 1);
                             score += 10;
-                            document.getElementById('hud-score').innerText = score;
+                            updateUI();
+
+                            // Chance d'ouvrir une boîte mystère tous les 50 points
+                            if (score > 0 && score % 50 === 0) {
+                                triggerMysteryBox();
+                            }
                         }
                     } else if (c.mesh.position.z > 5) {
                         scene.remove(c.mesh);
@@ -532,25 +677,14 @@
                     let o = obstacles[i];
                     o.mesh.position.z += gameSpeed;
 
-                    if (!o.passed && Math.abs(o.mesh.position.z - monsterGroup.position.z) < 0.7 && o.lane === currentLaneIndex) {
+                    if (!o.passed && Math.abs(o.mesh.position.z - runnerGroup.position.z) < 0.7 && o.lane === currentLaneIndex) {
                         let hit = true;
                         if (o.isTall && isSliding) hit = false;
-                        if (!o.isTall && isJumping && monsterGroup.position.y > 0.75) hit = false;
+                        if (!o.isTall && isJumping && runnerGroup.position.y > 0.7) hit = false;
 
                         if (hit) {
                             o.passed = true;
-                            lives--;
-                            document.getElementById('hud-lives').innerText = lives;
-
-                            document.body.style.backgroundColor = '#ef4444';
-                            setTimeout(() => document.body.style.backgroundColor = '#050814', 150);
-
-                            if (lives <= 0) {
-                                gameState = 'GAMEOVER';
-                                document.getElementById('game-hud').classList.add('hidden');
-                                document.getElementById('final-score').innerText = score;
-                                document.getElementById('gameover-screen').classList.remove('hidden');
-                            }
+                            triggerCrash();
                         }
                     }
 
