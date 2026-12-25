@@ -68,7 +68,7 @@
         </div>
 
         <div class="text-[10px] text-gray-400 text-center pb-2">
-            Glissement tactile ultra-fluide • ⬆️ Sauter • ⬇️ Glisser
+            Glissement tactile précis sans inertie • ⬆️ Sauter • ⬇️ Glisser
         </div>
     </div>
 
@@ -95,7 +95,7 @@
 
         <div class="text-center pb-2 pointer-events-none">
             <div class="inline-block px-4 py-1 rounded-full text-[10px] text-gray-300 bg-black/30 backdrop-blur-sm border border-white/10 opacity-70">
-                👆 Glisse fluidement sur l'écran • ⬆️ Saut • ⬇️ Glisse
+                👆 Glisse ton doigt • Arrêt net au relâchement • ⬆️ Saut • ⬇️ Glisse
             </div>
         </div>
     </div>
@@ -145,26 +145,6 @@
         </div>
     </div>
 
-    <!-- MODAL REVIVE (PRIX DOUBLÉ À CHAQUE FOIS) -->
-    <div id="revive-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden pointer-events-auto">
-        <div class="glass-panel p-6 rounded-3xl max-w-sm w-full text-center space-y-4 border border-red-500/40">
-            <div class="text-4xl">💥</div>
-            <h2 class="christmas-font text-3xl text-red-400">Oups, Crash !</h2>
-            <p class="text-xs text-gray-300">Veux-tu payer pour continuer ta course et sauver ton score ?</p>
-            <div class="bg-slate-900/80 p-3 rounded-xl border border-white/10 text-xs">
-                Coût pour continuer : <span id="revive-cost" class="font-bold text-yellow-400 text-sm">50</span> 🪙
-            </div>
-            <div class="space-y-2 pt-2">
-                <button id="btn-pay-revive" class="w-full py-3 bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 text-white font-bold rounded-xl shadow-xl transition cursor-pointer">
-                    ✨ Continuer la course
-                </button>
-                <button id="btn-abandon-game" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-gray-300 text-xs font-bold rounded-xl shadow-lg transition border border-white/10 cursor-pointer">
-                    Abandonner
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- MODAL PAUSE -->
     <div id="pause-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden pointer-events-auto">
         <div class="glass-panel p-6 rounded-3xl max-w-xs w-full text-center space-y-4 border border-emerald-500/40">
@@ -209,18 +189,17 @@
         </div>
     </div>
 
-    <!-- Script Principal 3D Runner Optimisé & Pro (Suivi de caméra stable et à décalage constant) -->
+    <!-- Script Principal 3D Runner Optimisé & Pro (Sans pop-up de crash, arrêt net tactile sans inertie) -->
     <script>
         let scene, camera, renderer, runnerGroup;
         let snowParticles;
         let selectedRunnerType = 'yeti';
         let clock = new THREE.Clock();
 
-        let gameState = 'MENU'; // 'MENU', 'PLAYING', 'PAUSED', 'REVIVE', 'GAMEOVER', 'MYSTERY'
+        let gameState = 'MENU'; // 'MENU', 'PLAYING', 'PAUSED', 'GAMEOVER', 'MYSTERY'
         let score = 0;
         let coins = parseInt(localStorage.getItem('monster_coins') || '100');
         let gameSpeed = 0.35;
-        let reviveCost = 50;
 
         // Route large (16 unités) avec 3 couloirs distincts et sécurisés (-4.5, 0, 4.5)
         const lanes = [-4.5, 0, 4.5];
@@ -238,7 +217,7 @@
         let roadSegments = [];
         let spawnTimer = 0;
 
-        // Dragging & Swipe variables avec LERP & Input buffering
+        // Dragging & Swipe variables sans inertie au relâchement
         let isPointerDown = false;
         let pointerStartX = 0;
         let pointerStartY = 0;
@@ -395,9 +374,6 @@
             document.getElementById('btn-restart-gameover').addEventListener('click', restartGame);
             document.getElementById('btn-home-gameover').addEventListener('click', returnHome);
 
-            document.getElementById('btn-pay-revive').addEventListener('click', payToRevive);
-            document.getElementById('btn-abandon-game').addEventListener('click', confirmGameOver);
-
             document.getElementById('btn-buy-santa').addEventListener('click', () => buyItem('santa', 100));
             document.getElementById('btn-buy-bike').addEventListener('click', () => buyItem('bike', 200));
             document.getElementById('btn-buy-plane').addEventListener('click', () => buyItem('plane', 500));
@@ -414,7 +390,7 @@
                 });
             });
 
-            // SUIVI TACTILE ULTRA-FLUIDE AVEC INTERPOLATION LINÉAIRE (LERP)
+            // SUIVI TACTILE SANS INERTIE : ARRÊT NET EXACTEMENT LÀ OÙ LE DOIGT SE RELÂCHE
             window.addEventListener('pointerdown', (e) => {
                 if (gameState !== 'PLAYING') return;
                 isPointerDown = true;
@@ -441,17 +417,7 @@
                     if (dy < 0) jump();
                     else slide();
                 } else {
-                    let nearestLane = lanes[0];
-                    let minDist = Math.abs(targetX - lanes[0]);
-                    for (let i = 1; i < lanes.length; i++) {
-                        let dist = Math.abs(targetX - lanes[i]);
-                        if (dist < minDist) {
-                            minDist = dist;
-                            nearestLane = lanes[i];
-                            currentLaneIndex = i;
-                        }
-                    }
-                    targetX = nearestLane;
+                    // ARRÊT NET : AUCUN RECALAGE AUTOMATIQUE VERS UNE VOIE LORS DU RELÂCHEMENT (STRICTEMENT LA POSITION EXACTE DU DOIGT)
                 }
             });
 
@@ -499,11 +465,9 @@
             gameSpeed = 0.35;
             currentLaneIndex = 1;
             targetX = 0;
-            reviveCost = 50;
 
             document.getElementById('menu-screen').classList.add('hidden');
             document.getElementById('pause-modal').classList.add('hidden');
-            document.getElementById('revive-modal').classList.add('hidden');
             document.getElementById('gameover-screen').classList.add('hidden');
             document.getElementById('mystery-modal').classList.add('hidden');
             document.getElementById('shop-modal').classList.add('hidden');
@@ -536,7 +500,6 @@
         function returnHome() {
             gameState = 'MENU';
             document.getElementById('pause-modal').classList.add('hidden');
-            document.getElementById('revive-modal').classList.add('hidden');
             document.getElementById('gameover-screen').classList.add('hidden');
             document.getElementById('mystery-modal').classList.add('hidden');
             document.getElementById('shop-modal').classList.add('hidden');
@@ -604,36 +567,12 @@
             }
         }
 
+        // SANS POP-UP DE CRASH : PASSAGE DIRECT ET FLUIDE AU GAME OVER LORS D'UN CRASH
         function triggerCrash() {
-            // Effet de tremblement d'écran (Screen Shake)
             const appBody = document.getElementById('body-app');
             appBody.classList.add('screen-shake');
             setTimeout(() => appBody.classList.remove('screen-shake'), 300);
 
-            gameState = 'REVIVE';
-            document.getElementById('revive-cost').innerText = reviveCost;
-            document.getElementById('revive-modal').classList.remove('hidden');
-        }
-
-        function payToRevive() {
-            if (coins >= reviveCost) {
-                coins -= reviveCost;
-                localStorage.setItem('monster_coins', coins);
-                reviveCost *= 2;
-                updateUI();
-
-                document.getElementById('revive-modal').classList.add('hidden');
-                obstacles.forEach(o => scene.remove(o.mesh));
-                obstacles = [];
-                gameState = 'PLAYING';
-            } else {
-                alert("Pas assez de pièces pour continuer !");
-                confirmGameOver();
-            }
-        }
-
-        function confirmGameOver() {
-            document.getElementById('revive-modal').classList.add('hidden');
             gameState = 'GAMEOVER';
             document.getElementById('game-hud').classList.add('hidden');
             document.getElementById('final-score').innerText = score;
@@ -696,7 +635,7 @@
                     }
                 });
 
-                // LERP / AMORTISSEMENT EXPONENTIEL POUR UN SUIVI FLUIDE
+                // SUIVI FLUIDE SANS INERTIE AU RELÂCHEMENT
                 let oldX = runnerGroup.position.x;
                 runnerGroup.position.x += (targetX - runnerGroup.position.x) * 0.25;
                 let deltaX = runnerGroup.position.x - oldX;
