@@ -10,7 +10,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap');
         .christmas-font { font-family: 'Mountains of Christmas', cursive; }
-        body { font-family: 'Poppins', sans-serif; overflow: hidden; background: #050814; color: #fff; user-select: none; -webkit-user-select: none; touch-action: none; }
+        body { font-family: 'Poppins', sans-serif; overflow: hidden; background: #050814; color: #fff; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
         .glass-panel { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
         .glow-gold { text-shadow: 0 0 20px rgba(251, 191, 36, 0.8); }
         @keyframes pulse-slow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
@@ -23,7 +23,7 @@
     <div id="canvas-container" class="absolute inset-0 z-0"></div>
 
     <!-- ÉCRAN ACCUEIL / MENU -->
-    <div id="menu-screen" class="absolute inset-0 z-30 flex flex-col items-center justify-between p-5 bg-gradient-to-b from-[#050814]/95 via-[#050814]/80 to-[#050814]/95 backdrop-blur-md overflow-y-auto">
+    <div id="menu-screen" class="absolute inset-0 z-30 flex flex-col items-center justify-between p-5 bg-gradient-to-b from-[#050814]/95 via-[#050814]/80 to-[#050814]/95 backdrop-blur-md overflow-y-auto pointer-events-auto">
         <div class="w-full max-w-sm text-center pt-2">
             <div class="text-3xl animate-bounce">🎄🎅</div>
             <h1 class="christmas-font text-3xl sm:text-4xl text-emerald-400 glow-gold">Monster Christmas Run</h1>
@@ -37,25 +37,25 @@
             <div class="space-y-2 text-left">
                 <div class="flex justify-between items-center">
                     <label class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Coureur & Garage :</label>
-                    <button onclick="openShop()" class="text-[10px] text-yellow-400 font-bold underline cursor-pointer">🛒 Boutique / Garage</button>
+                    <button id="btn-open-shop" class="text-[10px] text-yellow-400 font-bold underline cursor-pointer">🛒 Boutique / Garage</button>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
-                    <button onclick="selectRunner('yeti')" id="card-yeti" class="runner-card p-2 rounded-xl border-2 border-emerald-500 bg-emerald-950/80 text-center transition cursor-pointer">
+                    <button id="card-yeti" class="runner-card p-2 rounded-xl border-2 border-emerald-500 bg-emerald-950/80 text-center transition cursor-pointer" data-runner="yeti">
                         <div class="text-xl">❄️</div>
                         <div class="font-bold text-[10px] text-white mt-1">Yéti</div>
                     </button>
-                    <button onclick="selectRunner('krampus')" id="card-krampus" class="runner-card p-2 rounded-xl border-2 border-transparent bg-slate-900/80 text-center transition cursor-pointer">
+                    <button id="card-krampus" class="runner-card p-2 rounded-xl border-2 border-transparent bg-slate-900/80 text-center transition cursor-pointer" data-runner="krampus">
                         <div class="text-xl">🦌</div>
                         <div class="font-bold text-[10px] text-white mt-1">Krampus</div>
                     </button>
-                    <button onclick="selectRunner('car')" id="card-car" class="runner-card p-2 rounded-xl border-2 border-transparent bg-slate-900/80 text-center transition cursor-pointer">
+                    <button id="card-car" class="runner-card p-2 rounded-xl border-2 border-transparent bg-slate-900/80 text-center transition cursor-pointer" data-runner="car">
                         <div class="text-xl">🚗</div>
                         <div class="font-bold text-[10px] text-white mt-1">Voiture</div>
                     </button>
                 </div>
             </div>
 
-            <button onclick="startGame()" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 hover:from-emerald-500 text-white font-bold text-base rounded-2xl shadow-xl transition transform active:scale-95 border border-white/25 cursor-pointer">
+            <button id="btn-start-game" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 hover:from-emerald-500 text-white font-bold text-base rounded-2xl shadow-xl transition transform active:scale-95 border border-white/25 cursor-pointer">
                 🚀 JOUER MAINTENANT
             </button>
         </div>
@@ -67,7 +67,7 @@
 
     <!-- HUD DE JEU (100% TRANSPARENT SANS AUCUN FOND NI CADRE - JUSTE TEXTE ET ICÔNES FLOTTANTES) -->
     <div id="game-hud" class="absolute inset-0 z-25 pointer-events-none p-4 flex flex-col justify-between hidden">
-        <div class="flex justify-between items-center w-full max-w-lg mx-auto">
+        <div class="flex justify-between items-center w-full max-w-lg mx-auto pointer-events-auto">
             <!-- Cadeaux / Score (Sans fond) -->
             <div class="flex items-center space-x-1.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
                 <span class="text-2xl">🎁</span>
@@ -81,8 +81,8 @@
             </div>
 
             <!-- Bouton Pause (Juste l'icône, sans aucun fond) -->
-            <button onclick="togglePause()" class="pointer-events-auto p-1 text-white hover:text-emerald-400 transition active:scale-90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] cursor-pointer">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <button id="btn-pause" class="p-1 text-white hover:text-emerald-400 transition active:scale-90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] cursor-pointer">
+                <svg class="w-8 h-8 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </button>
         </div>
 
@@ -94,7 +94,7 @@
     </div>
 
     <!-- MODAL BOUTIQUE / GARAGE -->
-    <div id="shop-modal" class="absolute inset-0 z-40 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden">
+    <div id="shop-modal" class="absolute inset-0 z-40 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden pointer-events-auto">
         <div class="glass-panel p-6 rounded-3xl max-w-sm w-full text-center space-y-4 border border-yellow-500/40">
             <div class="text-3xl">🛒✨</div>
             <h2 class="christmas-font text-3xl text-yellow-400 glow-gold">Boutique & Garage</h2>
@@ -103,35 +103,35 @@
             <div class="space-y-2 max-h-56 overflow-y-auto pr-1 text-left text-xs">
                 <div class="flex justify-between items-center bg-slate-900/80 p-2.5 rounded-xl border border-white/10">
                     <div>🎅 Père Noël (Perso)</div>
-                    <button onclick="buyItem('santa', 100)" id="btn-santa" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 text-white font-bold rounded-lg text-[10px] cursor-pointer">100 🪙</button>
+                    <button id="btn-buy-santa" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 text-white font-bold rounded-lg text-[10px] cursor-pointer" data-item="santa" data-price="100">100 🪙</button>
                 </div>
                 <div class="flex justify-between items-center bg-slate-900/80 p-2.5 rounded-xl border border-white/10">
                     <div>🚲 Vélo de Neige</div>
-                    <button onclick="buyItem('bike', 200)" id="btn-bike" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 text-white font-bold rounded-lg text-[10px] cursor-pointer">200 🪙</button>
+                    <button id="btn-buy-bike" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 text-white font-bold rounded-lg text-[10px] cursor-pointer" data-item="bike" data-price="200">200 🪙</button>
                 </div>
                 <div class="flex justify-between items-center bg-slate-900/80 p-2.5 rounded-xl border border-white/10">
                     <div>✈️ Traîneau Volant</div>
-                    <button onclick="buyItem('plane', 500)" id="btn-plane" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 text-white font-bold rounded-lg text-[10px] cursor-pointer">500 🪙</button>
+                    <button id="btn-buy-plane" class="px-3 py-1 bg-yellow-600 hover:bg-yellow-500 text-white font-bold rounded-lg text-[10px] cursor-pointer" data-item="plane" data-price="500">500 🪙</button>
                 </div>
             </div>
 
-            <button onclick="closeShop()" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl shadow-lg transition cursor-pointer">
+            <button id="btn-close-shop" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl shadow-lg transition cursor-pointer">
                 Fermer
             </button>
         </div>
     </div>
 
     <!-- MODAL CADEAU MYSTÈRE (3 BOÎTES AU CHOIX) -->
-    <div id="mystery-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/90 backdrop-blur-md hidden">
+    <div id="mystery-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/90 backdrop-blur-md hidden pointer-events-auto">
         <div class="glass-panel p-6 rounded-3xl max-w-sm w-full text-center space-y-4 border border-emerald-500/40">
             <div class="text-4xl animate-bounce">🎁✨</div>
             <h2 class="christmas-font text-3xl text-emerald-400 glow-gold">Boîte Mystère !</h2>
             <p class="text-xs text-gray-300">Choisis l'un des 3 cadeaux magiques pour découvrir ton gain surprise :</p>
             
             <div class="grid grid-cols-3 gap-3 py-3">
-                <button onclick="pickMysteryBox(0)" class="mystery-box p-4 bg-emerald-950/80 hover:bg-emerald-900 rounded-2xl border-2 border-emerald-500 text-3xl shadow-xl transition transform active:scale-95 cursor-pointer">🎁</button>
-                <button onclick="pickMysteryBox(1)" class="mystery-box p-4 bg-emerald-950/80 hover:bg-emerald-900 rounded-2xl border-2 border-emerald-500 text-3xl shadow-xl transition transform active:scale-95 cursor-pointer">🎁</button>
-                <button onclick="pickMysteryBox(2)" class="mystery-box p-4 bg-emerald-950/80 hover:bg-emerald-900 rounded-2xl border-2 border-emerald-500 text-3xl shadow-xl transition transform active:scale-95 cursor-pointer">🎁</button>
+                <button class="mystery-box p-4 bg-emerald-950/80 hover:bg-emerald-900 rounded-2xl border-2 border-emerald-500 text-3xl shadow-xl transition transform active:scale-95 cursor-pointer" data-box="0">🎁</button>
+                <button class="mystery-box p-4 bg-emerald-950/80 hover:bg-emerald-900 rounded-2xl border-2 border-emerald-500 text-3xl shadow-xl transition transform active:scale-95 cursor-pointer" data-box="1">🎁</button>
+                <button class="mystery-box p-4 bg-emerald-950/80 hover:bg-emerald-900 rounded-2xl border-2 border-emerald-500 text-3xl shadow-xl transition transform active:scale-95 cursor-pointer" data-box="2">🎁</button>
             </div>
 
             <div id="mystery-result" class="text-sm font-bold text-yellow-300 h-6"></div>
@@ -139,7 +139,7 @@
     </div>
 
     <!-- MODAL REVIVE (PRIX DOUBLÉ À CHAQUE FOIS) -->
-    <div id="revive-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden">
+    <div id="revive-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden pointer-events-auto">
         <div class="glass-panel p-6 rounded-3xl max-w-sm w-full text-center space-y-4 border border-red-500/40">
             <div class="text-4xl">💥</div>
             <h2 class="christmas-font text-3xl text-red-400">Oups, Crash !</h2>
@@ -148,10 +148,10 @@
                 Coût pour continuer : <span id="revive-cost" class="font-bold text-yellow-400 text-sm">50</span> 🪙
             </div>
             <div class="space-y-2 pt-2">
-                <button onclick="payToRevive()" class="w-full py-3 bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 text-white font-bold rounded-xl shadow-xl transition cursor-pointer">
+                <button id="btn-pay-revive" class="w-full py-3 bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 text-white font-bold rounded-xl shadow-xl transition cursor-pointer">
                     ✨ Continuer la course
                 </button>
-                <button onclick="confirmGameOver()" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-gray-300 text-xs font-bold rounded-xl shadow-lg transition border border-white/10 cursor-pointer">
+                <button id="btn-abandon-game" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-gray-300 text-xs font-bold rounded-xl shadow-lg transition border border-white/10 cursor-pointer">
                     Abandonner
                 </button>
             </div>
@@ -159,17 +159,17 @@
     </div>
 
     <!-- MODAL PAUSE -->
-    <div id="pause-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden">
+    <div id="pause-modal" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden pointer-events-auto">
         <div class="glass-panel p-6 rounded-3xl max-w-xs w-full text-center space-y-4 border border-emerald-500/40">
             <h2 class="christmas-font text-3xl text-emerald-400 glow-gold">Pause</h2>
             <div class="space-y-2 pt-2">
-                <button onclick="togglePause()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg transition cursor-pointer">
+                <button id="btn-resume" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg transition cursor-pointer">
                     ▶️ Reprendre
                 </button>
-                <button onclick="restartGame()" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl shadow-lg transition border border-white/10 cursor-pointer">
+                <button id="btn-restart-pause" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl shadow-lg transition border border-white/10 cursor-pointer">
                     🔄 Recommencer
                 </button>
-                <button onclick="returnHome()" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-gray-300 hover:text-white font-bold rounded-xl shadow-lg transition border border-white/10 cursor-pointer">
+                <button id="btn-home-pause" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-gray-300 hover:text-white font-bold rounded-xl shadow-lg transition border border-white/10 cursor-pointer">
                     🏠 Accueil
                 </button>
             </div>
@@ -177,7 +177,7 @@
     </div>
 
     <!-- ÉCRAN GAME OVER FINAL -->
-    <div id="gameover-screen" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden">
+    <div id="gameover-screen" class="absolute inset-0 z-45 flex flex-col items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden pointer-events-auto">
         <div class="glass-panel p-6 sm:p-8 rounded-3xl max-w-sm w-full text-center space-y-5 border border-red-500/40">
             <div class="text-5xl animate-bounce">🎄🏁</div>
             <h2 class="christmas-font text-4xl text-red-400">Fin de Partie</h2>
@@ -192,10 +192,10 @@
                 </div>
             </div>
             <div class="space-y-2 pt-2">
-                <button onclick="restartGame()" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-bold rounded-xl shadow-xl transition cursor-pointer">
+                <button id="btn-restart-gameover" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-bold rounded-xl shadow-xl transition cursor-pointer">
                     🔄 Rejouer
                 </button>
-                <button onclick="returnHome()" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-gray-300 text-xs font-bold rounded-xl shadow-lg transition border border-white/10 cursor-pointer">
+                <button id="btn-home-gameover" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-gray-300 text-xs font-bold rounded-xl shadow-lg transition border border-white/10 cursor-pointer">
                     🏠 Accueil
                 </button>
             </div>
@@ -267,7 +267,7 @@
             createRoad();
             createSnow();
             buildRunner(selectedRunnerType);
-            setupControls();
+            setupEventListeners();
             updateUI();
 
             window.addEventListener('resize', onWindowResize);
@@ -368,7 +368,43 @@
             scene.add(runnerGroup);
         }
 
-        function setupControls() {
+        function setupEventListeners() {
+            // Boutons principaux
+            document.getElementById('btn-start-game').addEventListener('click', startGame);
+            document.getElementById('btn-open-shop').addEventListener('click', openShop);
+            document.getElementById('btn-close-shop').addEventListener('click', closeShop);
+            document.getElementById('btn-pause').addEventListener('click', togglePause);
+            
+            document.getElementById('btn-resume').addEventListener('click', togglePause);
+            document.getElementById('btn-restart-pause').addEventListener('click', restartGame);
+            document.getElementById('btn-home-pause').addEventListener('click', returnHome);
+
+            document.getElementById('btn-restart-gameover').addEventListener('click', restartGame);
+            document.getElementById('btn-home-gameover').addEventListener('click', returnHome);
+
+            document.getElementById('btn-pay-revive').addEventListener('click', payToRevive);
+            document.getElementById('btn-abandon-game').addEventListener('click', confirmGameOver);
+
+            // Achat boutique
+            document.getElementById('btn-buy-santa').addEventListener('click', () => buyItem('santa', 100));
+            document.getElementById('btn-buy-bike').addEventListener('click', () => buyItem('bike', 200));
+            document.getElementById('btn-buy-plane').addEventListener('click', () => buyItem('plane', 500));
+
+            // Sélection coureur
+            document.querySelectorAll('.runner-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    selectRunner(card.getAttribute('data-runner'));
+                });
+            });
+
+            // Boîtes mystères
+            document.querySelectorAll('.mystery-box').forEach(box => {
+                box.addEventListener('click', () => {
+                    pickMysteryBox(parseInt(box.getAttribute('data-box')));
+                });
+            });
+
+            // Swipe mobile & clavier
             let touchStartX = 0;
             let touchStartY = 0;
 
@@ -509,21 +545,18 @@
         // LOGIQUE DE SPAWN ÉQUITABLE ET SÉCURISÉE (GARANTIT TOUJOURS AU MOINS 2 VOIES LIBRES)
         function spawnFairObstaclesAndBonuses() {
             const zPos = -70;
-            // Choisir 1 seule voie pour l'obstacle (ou aucune), laissant 2 voies totalement libres pour esquiver et ramasser !
             const obstacleLane = Math.floor(Math.random() * 3);
 
             for (let lane = 0; lane < 3; lane++) {
                 if (lane === obstacleLane) {
-                    // Mettre UN SEUL obstacle sur cette voie
                     const isTall = Math.random() > 0.5;
                     const obsGeo = isTall ? new THREE.ConeGeometry(0.7, 1.8, 16) : new THREE.DodecahedronGeometry(0.7);
-                    const obsMat = new THREE.MeshStandardMaterial({ color: isTall ? 0x059669 : 1f2937, roughness: 0.7 });
+                    const obsMat = new THREE.MeshStandardMaterial({ color: isTall ? 0x059669 : 0x1f2937, roughness: 0.7 });
                     const mesh = new THREE.Mesh(obsGeo, obsMat);
                     mesh.position.set(lanes[lane], isTall ? 0.9 : 0.7, zPos);
                     scene.add(mesh);
                     obstacles.push({ mesh, lane, isTall, passed: false });
                 } else {
-                    // Voie libre : on y place soit un cadeau, soit une pièce d'or !
                     if (Math.random() > 0.4) {
                         const isGift = Math.random() > 0.3;
                         if (isGift) {
@@ -557,7 +590,7 @@
             if (coins >= reviveCost) {
                 coins -= reviveCost;
                 localStorage.setItem('monster_coins', coins);
-                reviveCost *= 2; // Prix doublé pour la prochaine fois
+                reviveCost *= 2;
                 updateUI();
 
                 document.getElementById('revive-modal').classList.add('hidden');
@@ -636,7 +669,6 @@
 
                 runnerGroup.position.x += (targetX - runnerGroup.position.x) * 0.25;
 
-                // Suivi fluide de la caméra centrée sur le coureur
                 camera.position.x += (runnerGroup.position.x - camera.position.x) * 0.1;
                 camera.lookAt(runnerGroup.position.x * 0.5, 0.6, runnerGroup.position.z - 5);
 
@@ -663,7 +695,6 @@
                     spawnTimer = 0;
                 }
 
-                // Cadeaux
                 for (let i = collectibles.length - 1; i >= 0; i--) {
                     let c = collectibles[i];
                     c.mesh.position.z += gameSpeed;
@@ -687,7 +718,6 @@
                     }
                 }
 
-                // Pièces d'or
                 for (let i = coinItems.length - 1; i >= 0; i--) {
                     let coin = coinItems[i];
                     coin.mesh.position.z += gameSpeed;
@@ -708,7 +738,6 @@
                     }
                 }
 
-                // Obstacles
                 for (let i = obstacles.length - 1; i >= 0; i--) {
                     let o = obstacles[i];
                     o.mesh.position.z += gameSpeed;
